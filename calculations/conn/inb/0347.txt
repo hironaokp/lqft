@@ -1,0 +1,283 @@
+Bridge++ 2.1.3
+
+Timer: timestamp: 2026/12/08 15:59:33 +0900
+input filename : main.yaml
+
+file = main.yaml
+Main: input parameters
+  lattice_size     = [48, 16, 16, 4]
+  grid_size        = [1, 1, 1, 1]
+  number of thread = 76
+  number of color  = 3
+  logfile          = stdout
+  vlevel           = General
+
+Lattice parameters:
+  Lx = 48,  Ly = 16,  Lz = 16,  Lt = 4,
+  Nx = 48,  Ny = 16,  Nz = 16,  Nt = 4,
+  NPEx = 1,  NPEy  = 1,  NPEz  = 1,  NPEt  = 1,
+  Lvol = 49152,  Nvol = 49152,  NPE = 1,
+  Ndim = 4
+  Nc   = 3
+  Nd   = 4
+
+ThreadManager: initialization
+  Number of threads = 76
+run test "Correlator.Conn"
+file = test_Correlator_Conn.yaml
+  gconf_status = Continue
+  gconf_read   = Text
+  readfile     = ./conf.txt
+  shift_origin[0] = 0
+  shift_origin[1] = 0
+  shift_origin[2] = 0
+  shift_origin[3] = 0
+  rand_type    = Mseries
+  seed         = 1234567
+  vlevel       = General
+  gfix_type    = None
+  proj_type    = Stout_SU3
+  smear_type   = APE
+  gmset_type  = Dirac
+  Quark_1:
+    solver_type = BiCGStab_Cmplx
+    source_type = Local
+    source_position[0] = 0
+    source_position[1] = 0
+    source_position[2] = 0
+    source_position[3] = 0
+  Quark_2:
+    solver_type = BiCGStab_Cmplx
+    source_type = Local
+    source_position[0] = 0
+    source_position[1] = 0
+    source_position[2] = 0
+    source_position[3] = 0
+
+ Random number init: ndelay =   1234567
+Gamma matrix: dirac representation.
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      337     7.9564e-15     6.3304e-29
+    1    0      329     5.3071e-15     2.8166e-29
+    2    0      337     9.9923e-15     9.9847e-29
+    0    1      333     5.5265e-15     3.0542e-29
+    1    1      333     5.9135e-15     3.4970e-29
+    2    1      339     6.7966e-15     4.6194e-29
+    0    2      331     7.5664e-15     5.7251e-29
+    1    2      319     8.5778e-15     7.3579e-29
+    2    2      319     9.3494e-15     8.7410e-29
+    0    3      325     9.0595e-15     8.2074e-29
+    1    3      333     9.4582e-15     8.9457e-29
+    2    3      333     6.5010e-15     4.2264e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      337     7.9564e-15     6.3304e-29
+    1    0      329     5.3071e-15     2.8166e-29
+    2    0      337     9.9923e-15     9.9847e-29
+    0    1      333     5.5265e-15     3.0542e-29
+    1    1      333     5.9135e-15     3.4970e-29
+    2    1      339     6.7966e-15     4.6194e-29
+    0    2      331     7.5664e-15     5.7251e-29
+    1    2      319     8.5778e-15     7.3579e-29
+    2    2      319     9.3494e-15     8.7410e-29
+    0    3      325     9.0595e-15     8.2074e-29
+    1    3      333     9.4582e-15     8.9457e-29
+    2    3      333     6.5010e-15     4.2264e-29
+
+Tr {GM4 GM5 Sq(x, 0) GM5 GM4 Sq(x, 0)^*}:
+Flavor = 1
+     0    1.133787970830e+01    0.000000000000e+00
+     1    5.332156269339e-01   -4.336808689942e-19
+     2    5.074963835209e-02    1.084202172486e-19
+     3    5.695352884699e-03   -3.388131789017e-20
+     4    6.302972592155e-04   -1.694065894509e-21
+     5    8.584982545472e-05    2.382280164153e-22
+     6    1.107938815223e-05   -7.940933880509e-23
+     7    1.603886478143e-06   -1.985233470127e-23
+     8    2.325426220927e-07    0.000000000000e+00
+     9    4.287173778229e-08    8.271806125530e-25
+    10    7.845116954630e-09    0.000000000000e+00
+    11    1.182307629707e-09    0.000000000000e+00
+    12    1.619999678824e-10   -6.462348535571e-27
+    13    3.172044639722e-11    8.077935669463e-28
+    14    7.006997045267e-12   -4.038967834732e-28
+    15    1.010360785188e-12    5.048709793414e-29
+    16    3.229702880234e-14    7.888609052210e-29
+    17    1.599415484471e-14   -1.577721810442e-30
+    18    1.181825709417e-14   -3.944304526105e-31
+    19    1.849156792223e-15    0.000000000000e+00
+    20    1.789459601501e-16   -2.465190328816e-32
+    21    5.523334737091e-17   -1.540743955510e-33
+    22    1.328465537520e-17    3.851859888774e-34
+    23    1.868528788880e-18   -1.925929944387e-34
+    24   -3.024791870287e-18    0.000000000000e+00
+    25   -2.309704379159e-17    7.703719777549e-34
+    26   -7.465227124617e-17    7.703719777549e-34
+    27   -2.962082417449e-16    3.081487911020e-33
+    28   -2.012137217561e-16   -4.930380657631e-32
+    29   -1.804211453492e-15    0.000000000000e+00
+    30   -1.536049485131e-14   -1.577721810442e-30
+    31    4.539239533626e-14    3.155443620884e-30
+    32    9.009716673558e-14   -3.786532345061e-29
+    33    7.040664944853e-13    5.048709793414e-29
+    34    3.282900865133e-12    2.019483917366e-28
+    35    1.152264830564e-11    4.038967834732e-28
+    36    1.184078970144e-10    1.615587133893e-27
+    37    5.970489710506e-10    3.231174267785e-26
+    38    3.444213592086e-09   -7.754818242685e-26
+    39    2.042490601739e-08   -2.067951531383e-25
+    40    1.099994915126e-07   -8.271806125530e-25
+    41    8.070450502974e-07    0.000000000000e+00
+    42    7.517526808784e-06    3.970466940255e-23
+    43    6.599204060985e-05    0.000000000000e+00
+    44    4.773778285189e-04    0.000000000000e+00
+    45    4.571522608444e-03    5.421010862428e-20
+    46    4.918640056041e-02    3.252606517457e-19
+    47    4.985322954760e-01    8.673617379884e-19
+
+Flavor = 2
+     0    1.133787970830e+01    0.000000000000e+00
+     1    5.332156269339e-01   -4.336808689942e-19
+     2    5.074963835209e-02    1.084202172486e-19
+     3    5.695352884699e-03   -3.388131789017e-20
+     4    6.302972592155e-04   -1.694065894509e-21
+     5    8.584982545472e-05    2.382280164153e-22
+     6    1.107938815223e-05   -7.940933880509e-23
+     7    1.603886478143e-06   -1.985233470127e-23
+     8    2.325426220927e-07    0.000000000000e+00
+     9    4.287173778229e-08    8.271806125530e-25
+    10    7.845116954630e-09    0.000000000000e+00
+    11    1.182307629707e-09    0.000000000000e+00
+    12    1.619999678824e-10   -6.462348535571e-27
+    13    3.172044639722e-11    8.077935669463e-28
+    14    7.006997045267e-12   -4.038967834732e-28
+    15    1.010360785188e-12    5.048709793414e-29
+    16    3.229702880234e-14    7.888609052210e-29
+    17    1.599415484471e-14   -1.577721810442e-30
+    18    1.181825709417e-14   -3.944304526105e-31
+    19    1.849156792223e-15    0.000000000000e+00
+    20    1.789459601501e-16   -2.465190328816e-32
+    21    5.523334737091e-17   -1.540743955510e-33
+    22    1.328465537520e-17    3.851859888774e-34
+    23    1.868528788880e-18   -1.925929944387e-34
+    24   -3.024791870287e-18    0.000000000000e+00
+    25   -2.309704379159e-17    7.703719777549e-34
+    26   -7.465227124617e-17    7.703719777549e-34
+    27   -2.962082417449e-16    3.081487911020e-33
+    28   -2.012137217561e-16   -4.930380657631e-32
+    29   -1.804211453492e-15    0.000000000000e+00
+    30   -1.536049485131e-14   -1.577721810442e-30
+    31    4.539239533626e-14    3.155443620884e-30
+    32    9.009716673558e-14   -3.786532345061e-29
+    33    7.040664944853e-13    5.048709793414e-29
+    34    3.282900865133e-12    2.019483917366e-28
+    35    1.152264830564e-11    4.038967834732e-28
+    36    1.184078970144e-10    1.615587133893e-27
+    37    5.970489710506e-10    3.231174267785e-26
+    38    3.444213592086e-09   -7.754818242685e-26
+    39    2.042490601739e-08   -2.067951531383e-25
+    40    1.099994915126e-07   -8.271806125530e-25
+    41    8.070450502974e-07    0.000000000000e+00
+    42    7.517526808784e-06    3.970466940255e-23
+    43    6.599204060985e-05    0.000000000000e+00
+    44    4.773778285189e-04    0.000000000000e+00
+    45    4.571522608444e-03    5.421010862428e-20
+    46    4.918640056041e-02    3.252606517457e-19
+    47    4.985322954760e-01    8.673617379884e-19
+
+Elapsed time: Correlator.Conn: total        19.88 sec, count    1, average        19.88 sec
+Test report:
+  Total number of tests =   1
+  Number of successes   =   0
+  Number of failures    =   0
+  Number of skipped     =   1
+  All tests are performed successfully.
+
+Elapsed time: Main: total        21.61 sec, count    1, average        21.61 sec
+Timer: timestamp: 2026/12/08 15:59:54 +0900

@@ -1,0 +1,1415 @@
+\documentclass[12pt, dvipdfmx, a4paper]{jarticle}
+%% TODO: 数値計算の概念，モンテカルロ計算，クローバー改良作用，QGP の完全流体描像
+%% TODO: HTL
+
+
+\usepackage[plain]{algorithm}
+\usepackage{algpseudocode}
+\usepackage[margin = 25mm]{geometry}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{mathtools}
+\usepackage{physics}
+\usepackage{caption}
+\usepackage{comment}
+\usepackage{cancel}
+\usepackage{here}
+\usepackage{cite}
+\usepackage[ipa]{pxchfon}
+%% \usepackage[yu-win10]{pxchfon}
+\usepackage{simpler-wick}
+
+\makeatletter
+\renewcommand{\@cite}[2]{［#1\if@tempswa , #2\fi］}
+\makeatother
+
+\makeatletter
+\renewcommand{\@biblabel}[1]{［#1］}
+\makeatother
+
+\renewcommand{\kanjifamilydefault}{\mcdefault}
+\renewcommand{\baselinestretch}{1.3}
+
+
+\numberwithin{equation}{section}
+
+\DeclareCaptionLabelFormat{tabnum}{#1\ #2}
+%% \captionsetup[table]{labelformat=tabnum}
+
+\DeclareCaptionLabelSeparator{tabsep}{.\quad}
+\captionsetup{labelsep=tabsep}
+
+\newenvironment{note}
+  {\par\bigskip\begingroup\noindent［注］\quad}
+  {\par\endgroup\bigskip}
+  
+\setcounter{tocdepth}{3}
+
+\titleformat{\section}{\Large\bfseries\centering}{\thesection}{1em}{}
+\titleformat{\subsection}{\bfseries}{\thesubsection}{1em}{}
+
+
+%% 略語：QCD, QGP, HTL
+\begin{document}
+\centerline{{\large 修士論文}}
+\bigskip
+\bigskip
+\centerline{{\LARGE 格子 QCD 第一原理計算による QGP 物性の研究}}
+\bigskip
+\centerline{{\large ― クォーク数密度の 2 点空間相関の解析 ―}}
+\vfill
+\centerline{{\large 大阪大学\,\,理学研究科\,\,物理学専攻\,\,原子核理論研究室}}
+\smallskip
+\centerline{{\large 大和　寛尚}}
+\pagestyle{empty}
+\newpage
+
+%% \vbox{}
+%% \vfill
+%% \centerline{\Large \textbf{概要}}
+%% \vbox{}
+%% \vfill
+
+%% \newpage
+\tableofcontents
+
+\newpage
+\section{導入・動機}
+本研究では格子 QCD 第一原理計算によって，有限温度 QCD のクォーク数密度の空間相関を調べる．
+この節ではまず，有限温度 QCD とは何か，つまり，QCD に支配される系の統計力学とはいかなるものであるか，また，これまでにわかっているその相構造について概説する．
+最後には，本研究で最も興味がある対象である QGP の物性をいかにして調べるかについて述べる．
+そこでクォーク数密度の空間相関を調べる動機が明らかにされる．
+
+\subsection{QCD の物性理論}
+素粒子の系でも物性理論が展開される．
+本研究で考察の対象とするのは特に QCD に支配される系である．
+QCD はクォークとグルーオンを基本自由度として持つ SU(3) ゲージ理論であって，次のラグランジアンを持つ．
+\begin{gather}
+  \mathscr{L}_\mathrm{QCD} = -\frac{1}{4}F_{\mu\nu}^a F_a^{\mu\nu}
+  +\sum_{f = 1}^{N_\mathrm{f}} \overline{\psi}^{(f)} \qty{i \gamma^\mu D_\mu - m^{(f)}} \psi^{(f)}; \notag\\
+  D_\mu = \partial_\mu - ig A_\mu, \quad F_{\mu\nu} = \frac{i}{g} \qty[D_\mu, D_\nu].
+\end{gather}
+SU(3) ゲージ理論であることから $\psi_f$ はフレーバーごとの $N_\mathrm{c}$ 成分のスピノル場を意味する．
+ただし，$g$ は結合定数，$m_f$ はクォーク質量，$N_\mathrm{f}$ はフレーバー数である．
+
+ラグランジアン $\mathscr{L}_\mathrm{QCD}$ が与えられれば，ハミルトニアン $H_\mathrm{QCD}$ を計算することができ，分配関数の定義
+\begin{align}
+  Z_\mathrm{QCD} = \Tr e^{-\beta H_\mathrm{QCD}}
+\end{align}
+に従って統計力学を展開することができる．
+ただし，ここで $\beta$ は系の逆温度として導入されたパラメーターである．
+一方で $e^{-\beta H_\mathrm{QCD}}$ がユークリッド場の理論において $\beta$ の時間発展を施す演算子であると解釈することで分配関数の経路積分表示を得ることもできる．
+\begin{align}
+  Z_\mathrm{QCD} = \int \qty[\dd A_\mu, \dd \psi, \dd \overline{\psi}] \,
+  \exp(-\int_0^\beta \dd \tau \int \dd^3 x \, \mathscr{L}_\mathrm{QCD}).
+\end{align}
+この表式の導出に関しては初等的な場の量子論の教科書 \cite{Sakamoto2020} などを参照されたい．
+時空の時間方向がコンパクト化され，積分範囲が有限になってその積分範囲が逆温度に対応するようになっていることに注意する．
+このようにして，QCD に関してもラグランジアンさえ与えられれば，原理的には，統計力学を展開することができる．
+この QCD の統計力学は有限温度 QCD と呼ばれる．
+
+\subsubsection{QCD 相構造の概観}
+ここでは，有限温度 QCD がいかなる相を取るか，わかっていることを概観する．
+有限温度 QCD の重要な性質として，カラー閉じ込めと漸近的自由性がある．
+
+先述の通り，QCD の基本的な自由度はクォークやグルーオンであるが，低温ではそれらが単体で観測されることはなく，ハドロンという自由度が有効になる．
+ハドロンはクォークやグルーオンが 2 つや 3 つ集まってできたものである．
+ハドロンの例を表 \ref{tab:hadrons} に示す．
+このように低温でクォークやグルーオンが単体で観測されなくなることをカラー閉じ込めという．
+
+一方，超高温では QCD の結合定数が小さくなり，クォークやグルーオンがほとんど相互作用せずにふるまうようになる．
+この性質を漸近的自由性という．
+
+最も軽いハドロンは $\pi$ 中間子であって，その質量は $m_\pi \sim 140 \, \mathrm{MeV}$ である．
+温度 $T$ においてエネルギー $E$ の状態がボルツマン分布 $e^{-\beta E}$ にしたがって存在するとすれば，低温ではこの最も軽い $\pi$ 中間子が希薄に存在している状態であると考えることができる．
+希薄なので相互作用はほとんど無視できる．
+温度が上がると $K$ 中間子（$m_K \sim 500 \, \mathrm{MeV}$）や $\rho$ 中間子（$m_\rho \sim 780 \, \mathrm{MeV}$）の励起も無視できなくなる．
+このようなハドロンが励起されている相をハドロン相という．
+
+一方，先述の通り，高温ではクォークとグルーオンが閉じ込めから解放されていく．
+この，閉じ込めから解放された相を QGP 相という．
+
+ハドロン相から QGP 相への転移はよく研究されており，厳密な転移点をもつ相転移ではなく，物理量が連続的に変化するクロスオーバー転移であると考えられている．
+このことは例えばハドロン共鳴ガス模型によって理解できる．
+
+クロスオーバー転移であっても変化が最も顕著に現れる温度として擬臨界温度（pseudo critical temperature）$T_\mathrm{pc}$ を定義することは有用である．
+第一原理計算によって様々な物理量が計算され，$T_\mathrm{pc} \sim 157 \, \mathrm{MeV}$ であるとされている．
+
+以上を総括すると，有限温度 QCD はハドロン相と QGP 相という少なくとも 2 つの相をもっていると考えられている．
+
+場の量子論における基本技術として摂動計算があるが，超高温の QGP 相以外では摂動計算を用いることはできない．
+超高温の QGP 相以外では，格子化した時空上で場の量子論を展開する，格子 QCD が有用な計算方法である．
+格子 QCD はコンピューター上に実装できる．
+本研究でもコンピューター上での格子 QCD シミュレーションによってクォーク数密度の空間相関を調べた．
+格子 QCD シミュレーションは第一原理的に QCD の計算を行えるので非常に重要である．
+
+%% \subsubsection{ハドロン共鳴ガス模型}
+\subsubsection{QGP の完全流体描像}
+本研究では QCD 物質の中でも特に，QGP に焦点を当てる．
+米国 Brookhaven 国立研究所の RHIC（relativistic heavy ion collider）にて行われた STAR 実験と相対論的流体力学に基づく強い楕円フローの計算の比較によって QGP はほとんど眼前流体のようにふるまうと考えられている．
+粘性を取り入れた流体力学の計算は大変複雑でその詳細を追うことはできなかったが，流体力学の計算でいかなる計算が行われ，それが実験のいかなる結果と比較されているのかを概説する．
+これは文献 \cite{Shuryak2003} に基づく．
+
+まず，実験で何が測定されるかをみる．
+
+
+\subsection{密度空間相関の観点}
+先述の通り，本研究で調べたのはクォーク数密度の空間相関である．
+クォーク数密度は
+\begin{align}
+  \rho(x) = \sum_{f = 1}^{N_\mathrm{f}} \overline{\psi_f}(x) \gamma_0 \psi_f(x)
+\end{align}
+で定められ，その空間相関は
+\begin{align}
+  \Big<\rho(x)\rho(y)\Big>
+\end{align}
+である．
+先述の通り，QGP は完全流体に近いふるまいをすることが示唆されているが，その詳しい性質を調べる一つの方法としてクォーク数密度の空間相関を調べることが M. Thoma による論文 \cite{Thoma2005} などで提唱されている．
+
+\subsubsection{液体論の方法}
+古典的な液体論においては粒子数密度の空間相関を調べるのは，その物性を理解するための標準的な方法である．
+いま，QGP 物性を調べるためのヒントを得るべく，古典的な液体論を概観する．
+この節の内容は \cite{Thoma2005,Hansen2013,Hayakawa2025} を参考にしている．
+
+簡単な模型として，位置が $\vec{r}_1, \cdots, \vec{r}_N$ で与えられる $N$ 個の粒子が体積 $V$ の容器に閉じ込められている状況を考える．
+この系を構成する粒子はポテンシャル $\varphi(r_{ij} = \qty|\vec{r}_i - \vec{r}_j|)$ で相互作用し，カノニカル・アンサンブルに従うとする．
+つまり，あらゆる物理量の期待値が
+%% TODO: 正確に書き直すこと
+\begin{align}
+  \big<\,\cdot\,\big> = \frac{1}{Z} \int \dd^3r_1 \cdots \int \dd^3r_N \,\exp\Big[-\beta H(\qty{\vec{r}_i}, \qty{\vec{r}_i})\Big] \,  (\,\cdot\,)
+\end{align}
+で計算されるとする．
+またこのとき，系の粒子数密度 $\rho(\vec{x})$は
+\begin{align}
+  \rho(\vec{x}) = \sum_{i = 0}^{N} \delta(\vec{x} - \vec{r}_i)
+\end{align}
+で定義される．
+
+この系の粒子数密度の空間相関 $G(\vec{x})$ は次で定義される．
+\begin{align}
+  G(\vec{x}) = \frac{1}{N} \int\dd^3 x' \, \Big<\rho(\vec{x} + \vec{x}')\rho(\vec{x}')\Big> = \frac{1}{n} \Big<\rho(\vec{x})\rho(\vec{0})\Big>; \quad n = \frac{N}{V}
+\end{align}
+ここで最後の等号は被積分関数が並進対称であるという条件を課すことによってのみ成り立つ．
+粒子数密度の空間相関関数の具体的な表式は，このセットアップの下で次のようになる．
+\begin{align}
+  G(\vec{x}) &= \frac{1}{N} \int \dd^3 x' \, \ev{\sum_{i = 0}^N \delta(\vec{x} + \vec{x}' - \vec{r}_i) \sum_{j = 0}^N \delta(\vec{x}' - \vec{r}_j)} \notag\\
+  &= \frac{1}{N} \sum_{i = 0}^N \sum_{j = 0}^N \ev{\int \dd^3 x' \, \delta(\vec{x} + \vec{x}' - \vec{r}_i) \delta(\vec{x}' - \vec{r}_j)} \notag\\
+  &= \frac{1}{N} \sum_{i = 0}^N \sum_{j = 0}^N \Big<\delta(\vec{x} + \vec{r}_i - \vec{r}_j)\Big>
+  = \delta(\vec{x}) + n \cdot g(\vec{x}); \quad n \cdot g(\vec{x}) = \frac{1}{N} \sum_{i \ne j}^N\Big<\delta(\vec{x} + \vec{r}_i - \vec{r}_j)\Big>.
+\end{align}
+いま，系が等方的であるとすれば $g(\vec{x}) = g(r = \qty|\vec{x}|)$ とおけるであろう．\footnote{この事実は次のようにして先述の期待値の定義から容易に導ける．}
+%% TODO: 等方性から導かれる性質について書く
+
+ここまでに導いた表式からわかるように液体論において 密度の空間相関関数を調べるにあたっては $g(r)$ を計算することが重要である．
+密度の空間相関関数 $g(r)$ を調べることが重要であるのは次のような理由による．
+密度の空間相関関数 $g(r)$ は物性によって異なる性質を示す．
+特に，対象の物質が液体的な性質を持つ場合，$g(r)$ には振動する振る舞いが見られることが知られている．
+液体論では運動量空間に移ってその振動成分を抽出した $S(\vec{p})$ を導入することが多いようである．
+運動量空間では粒子数密度 $\rho(\vec{x})$ は
+\begin{align}
+  \rho(\vec{x}) = \int \frac{\dd^3 p}{\qty(2\pi)^3} \, \tilde{\rho}(\vec{p}) e^{i\vec{p}\cdot{\vec{x}}}; \quad
+  \tilde{\rho}(\vec{p}) = \int \dd^3r \, \rho(\vec{x}) e^{-i\vec{p}\cdot\vec{x}}  
+\end{align}
+と表されるから
+\begin{align}
+  G(\vec{x}) &= \frac{1}{N} \int \dd^3x' \Big<\rho(\vec{x}+\vec{x}')\rho(\vec{x}')\Big>\\
+  &= \frac{1}{N} \int \dd^3x' \ev{\int\frac{\dd^3p}{\qty(2\pi)^3} \int\frac{\dd^3p'}{\qty(2\pi)^3} \, \tilde{\rho}(\vec{p}) \tilde{\rho}(\vec{p}') e^{i\vec{p}\cdot\qty(\vec{x} + \vec{x}') + i\vec{p}' \cdot \vec{x}'}} \notag\\
+  &= \frac{1}{N}\ev{\int\frac{\dd^3p}{\qty(2\pi)^3} \, \tilde{\rho}(\vec{p}) \int\frac{\dd^3p'}{\qty(2\pi)^3} \, \tilde{\rho}(\vec{p}') e^{i\qty(\vec{p}+\vec{p}') \cdot \vec{x}'} e^{i\vec{p}\cdot\vec{x}} \int \dd^3r' \, e^{i\qty(\vec{p}+\vec{p}')\cdot \vec{x}'}} \notag\\
+  &= \frac{1}{N}\ev{\int\frac{\dd^3p}{\qty(2\pi)^3} \, \tilde{\rho}(\vec{p}) \int\frac{\dd^3p'}{\qty(2\pi)^3} \, \tilde{\rho}(\vec{p}') e^{i\qty(\vec{p}+\vec{p}') \cdot \vec{x}'} e^{i\vec{p}\cdot\vec{x}} \qty(2\pi)^3\delta(\vec{p}+\vec{p}')} \notag \\
+  &= \int \frac{\dd^3p}{\qty(2\pi)^3} \, \frac{1}{N} \Big\langle{\tilde{\rho}(\vec{p}) \tilde{\rho}(-p) \Big\rangle  \, e^{i\vec{p}\cdot\vec{x}}}  
+\end{align}
+である．
+つまり，運動量空間での表示 $S(\vec{p})$ が
+\begin{align}
+  S(\vec{p}) = \frac{1}{N}\Big<\tilde{\rho}(\vec{p})\tilde{\rho}(\vec{-\vec{p}})\Big>
+\end{align}
+であることがわかる．
+これは構造関数と呼ばれる．
+密度の空間相関関数 $g(r)$ が振動的なふるまいをみせることは $S(\vec{p})$ にピークが現れることに対応する．
+一方で，気体の場合には $S(\vec{p})$ にそのような特徴的なピークは立たない．
+
+このことは直感的には次のように理解することができる．
+具体的に固体の結晶構造が崩れて液体，気体と変化していくような場合を考える．
+結晶は空間的に周期的な構造を持つので，粒子数密度の空間相関が周期性を持つのは直感に整合する．
+固体から液体へと変化するにつれ，少しずつその結晶構造が崩れるが，液体の段階では結晶構造の周期性が完全に消滅するわけではないので，構造関数 $S(\vec{p})$ に特徴的なピークが立つのである．
+一方で気体の状態になると，各粒子は完全にバラバラに運動するようになって周期性は完全に消滅する．
+そのため，気体の構造関数 $S(\vec{p})$ はフラットな構造を持つようになる．
+
+\bigskip
+\noindent
+\textbf{剛体球分子模型}
+\quad
+これまでの直感的な解釈を離れて具体的な模型で空間相関 $g(r)$ や構造関数 $S(\vec{p})$ を計算してみることにする．
+複雑な形式を持つポテンシャルに対して，密度の空間相関を計算するのは困難を極めるが，分子間相互作用が
+\begin{align}
+    u(r) =
+  \begin{cases}
+    \, +\infty, & r < d, \\
+    \, 0       & r > d.
+  \end{cases}
+\end{align}
+なる剛体球ポテンシャルで表される場合は適切な近似の下で $g(r)$ を計算することができる．
+以下ではそれを見ることにする．
+
+いま，$h(r) = g(r) - 1$ を定義しておく．
+あらたに直接相関関数 $c(r)$ を次の形式で導入する．
+\begin{align}
+  h(r) = c(r) + n\int \dd^3 r' \, c(\qty|\vec{r} - \vec{r}'|) h(r').
+\end{align}
+これは Ornstein–Zernike 関係式と呼ばれる．
+これは粒子 1 が短距離的に粒子 2 からの直接の相関，また，粒子 3 を介しての相関の部分にわけることができるという関係式で，自己無撞着な方程式になっている．
+これは新たな関数 $c(r)$ を導入したに過ぎず，$h(r)$ を求めることはできない．
+そこで直接相関関数に対して次の近似が用いられる．
+\begin{align}
+  g(r) = 0 \quad \mathrm{for} \quad r < d, \quad \mathrm{otherwise} \quad c(r) = 0.
+\end{align}
+この近似は Percus–Yevick 近似と呼ばれる．
+この近似の妥当性は次のように解釈できる．
+まず，半径 $d$ の剛体球ポテンシャルを考えているのだから $r < d$ には他の粒子は存在できない．
+よって，$r < d$ で $g(r) = 0$ であるのは厳密に成り立つ．
+%% TODO: c(r) = 0 at r > d の妥当性の解説
+
+Percus–Yevick 近似の関係を Ornstein–Zernike 関係式に代入すると $c(r)$ を解析的に求めることができる．
+その解は次の形で与えられることが知られている．
+\begin{align}
+c(r) = -\frac{(1+2\eta)^2}{(1-\eta)^4}
++\frac{6\eta(1+\eta/2)^2}{(1-\eta)^4}\,r^{*}
+-\frac{\eta(1+2\eta)^2}{2(1-\eta)^4}\,(r^*)^3 \quad \mathrm{for} \quad r < d, \quad
+\mathrm{otherwise} \quad c(r) = 0
+\end{align}
+ただし，$r^* = r / d$ ，$\eta$ は ${\displaystyle \eta = \left. N \cdot \frac{4}{3}\pi \sigma^3 \right/ V}$ で定められる量で，系の充填率に対応する．
+いま， Ornstein–Zernike 関係式に $c(r)$ を代入することで $h(r)$ に関する積分方程式が得られる．
+まず
+\begin{align}
+  \int \dd^3r' \, c(\qty|\vec{r}-\vec{r}'|)h(r') = \int \dd^3 r' \, c(\qty|\vec{r} - \vec{r}'|)\int \frac{\dd^3 k}{\qty(2\pi)^3} \, e^{i\vec{k}\cdot\vec{r}'} h(k)
+\end{align}
+であるが，いま，$\vec{u} = \vec{r} - \vec{r}'$ と置換すると
+\begin{align}
+  \int \dd^3 r' \, c(\qty|\vec{r} - \vec{r}'|)\int \frac{\dd^3 k}{\qty(2\pi)^3} \, e^{i\vec{k}\cdot\vec{r}'} h(k)
+  &= \int\frac{\dd^3 k}{\qty(2\pi)^2} \, e^{i\vec{k}\cdot\vec{r}} \tilde{h}(k) \int \dd^3 u \, e^{-i\vec{k}\cdot \vec{u}}c(u) \notag\\
+  &= \int\frac{\dd^3 k}{\qty(2\pi)^2} \, e^{i\vec{k}\cdot\vec{r}} \tilde{h}(k) \tilde{c}(k)
+\end{align}
+であるから Fourier 逆変換すると該当の積分方程式は次のように書ける．
+\begin{align}
+  \int\frac{\dd^3 k}{\qty(2\pi)^2} \, e^{i\vec{k}\cdot\vec{r}} \tilde{h}(k) = \int\frac{\dd^3 k}{\qty(2\pi)^2} \, e^{i\vec{k}\cdot\vec{r}} \tilde{c}(k) + n \int\frac{\dd^3 k}{\qty(2\pi)^2} \, e^{i\vec{k}\cdot\vec{r}} \tilde{h}(k) \tilde{c}(k).
+\end{align}
+つまり，Fourier 空間ではこの積分方程式は単純な代数方程式
+\begin{align}
+  \tilde{h}(k) = \tilde{c}(k) + n \tilde{h}(k)\tilde{c}(k)
+\end{align}
+に帰着し，$\tilde{h}(k)$ は次で与えられる．
+\begin{align}
+  \tilde{h}(k) = \frac{\tilde{c}(k)}{1 - n \tilde{c}(k)}.
+\end{align}
+解析解が与えられている $c(r)$ を出発点にして $\tilde{c}(k)$ を数値的に計算することで $\tilde{h}(k)$ を求めることができる．
+ここで，$c(r)$ を数値的に Fourier 変換するにあたり $c(r)$ の球対称性から 3 次元積分が 1 次元積分に帰着されることに注意する．
+\begin{align}
+  \tilde{c}(k) = \int_0^\infty \dd r \, r^2 \, c(r) \int_0^{2\pi} \dd \phi \int_0^{\pi} \dd \theta \, \sin \theta \, e^{-kr\cos\theta} = 4\pi\int_0^{d} \dd r \, r^2 \, c(r) \frac{\sin kr}{kr}.
+\end{align}
+ここで $r > d$ で $c(r) = 0$ であることを用いた．
+また，$\tilde{h}(k)$ の Fourier 逆変換に関しても同様である．
+まったく同じようにして，次の関係を得る．
+\begin{align}
+  \tilde{h}(r) = \frac{1}{\qty(2\pi)^2} \int_0^\infty \, k^2 \, \tilde{h}(k) \frac{\sin kr}{kr}.
+\end{align}
+
+以上によって $\tilde{h}(k)$ や $h(r)$ を数値的に求めることができる．
+実際に $h(r)$ をプロットしてみたものが図 \ref{fig:py-real}，$\tilde{h}(k)$ をプロットしてみたものが図 \ref{fig:py-fourier} である．
+古典液体論に関して，参考にした文献 \cite{Hayakawa2025} には $\eta = 0.49$ に対する $h(r)$ の概形が示されているが，それと非常によく一致するふるまいを示しているのがわかる．
+また，充填率が高くなるにつれて振動の兆候がより顕著になるのも一目瞭然である．
+実際，$\tilde{h}(k)$ でもより強いピークを見て取れる．
+
+以上によって，液体（ここではより高い充填率に対応する）はその密度相関関数 $g(r)$ に振動する振る舞いが見られることを具体的な模型で確認できた．
+固体液体論においては他にも様々な模型が提唱されているようであるが，この Percus–Yevick 近似はなかでも非常によく実験結果に一致する模型であるようである．
+\newpage
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{real.pdf}
+  \caption{異なる充填率 $\eta$ に対する剛体球模型の $h(r)$．}
+  \label{fig:py-real}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{fourier.pdf}
+  \caption{異なる充填率 $\eta$ に対する剛体球模型の $\tilde{h}(k)$．}
+  \label{fig:py-fourier}
+\end{figure}
+\newpage
+
+\subsubsection{QGP 物性研究への液体論の方法の応用}
+前節までにみた古典液体論における密度の空間相関関数を QGP の物性を調べることに応用してみようというのがここでの基本的な主張である．
+先述の通り，QGP は完全流体のようにふるまうことが実験結果と相対論的流体力学による理論計算の比較によって示唆されている．
+その流体としての性質を探るためにクォーク数密度の空間相関関数をみてみるというわけである．
+
+古典液体論からの類推に従えば，擬臨界温度付近の QGP の物性は密度の空間相関関数 $g(r)$ に何らかの特徴を示すはずである．
+例えば，臨界温度付近において QGP が液体的な性質を示すのであれば，前節でみたように振動的な成分をもつ可能性がある．
+
+すでにみたがクォーク数密度の空間相関について改めて整理しておく．
+クォーク数密度は
+\begin{align}
+  \rho(x) = \sum_{f = 1}^{N_\mathrm{f}} \overline{\psi_f}(x) \gamma_0 \psi_f
+\end{align}
+で定義される．
+
+\newpage
+\section{格子 QCD の理論}
+この節では本研究で行われた格子 QCD シミュレーションの基礎となる格子 QCD の理論を説明する．
+格子上で場の理論を展開するにあたって問題となるのは，いかにして連続時空上の場の理論の作用を格子上に定めるかである．
+一度，作用の格子化に成功すれば，のちに概説されるように，あとは経路積分の形式であらわされる物理量を $e^{-S}$ の確率分布の下での期待値だとみなすことによって数値的にそれを計算可能である．
+そこで，まずはいかにして作用を格子化するかをみて，最後にどのように数値計算を行うのかに関して概念的な説明をつける．
+
+\subsection{格子上のゲージ場}
+まず，格子上にいかにしてゲージ場を定めるかをみる．
+この節の内容は主に文献 \cite{Aoki2005} を参考にしている．
+
+\subsubsection{格子上の Wilson ループ}
+格子上にゲージ場を定義するためのヒントを得るべく，連続時空上の場の理論における Wilson ラインを復習しておく．
+連続時空上の場の理論において Wilson ラインは
+\begin{align}
+  U_\mu(x, y) = P \, \exp{ig \int_x^y \, \dd s^\mu A_\mu(s)}
+\end{align}
+で定義される．
+ただし，$P$ は経路順序積の記号である．
+この量はゲージ変換に対して共変的にふるまう．
+そのことを確認する．
+まず，ゲージ場 $A_\mu$ は連続群 $\mathrm{SU}(N_\mathrm{c})$ によるゲージ変換の下で
+\begin{align}
+  A_\mu(x) \longmapsto A'_\mu(x) = \varOmega(x) A_\mu(x) \varOmega^\dagger(x) - \frac{i}{\, g\,} \, \varOmega(x)\partial_\mu \varOmega^\dagger(x); \quad \varOmega(x) \in \mathrm{SU}(N_\mathrm{c})
+\end{align}
+との変換を受ける．
+いま，経路順序積の定義を用いると
+\begin{align}
+  U'_\mu(x, y) = P \, \exp{ig \int_x^y \dd s^\mu \, A'_\mu(s)} = \lim_{N \to \infty} \prod_{n = 0}^{N-1} \Big\{1 + ig A'_\mu(s_n) \varDelta s^\mu\Big\}
+\end{align}
+である．
+ただし，$x_n = x + n \varDelta x$ とした．
+\begin{align}
+  1 + ig A'_\mu(x_n)\varDelta x^\mu &= 1 + ig \qty{\varOmega(x_n) A_\mu(x_n) \varOmega^\dagger(x_n) - \frac{i}{\, g\,} \, \varOmega(x_n)\partial_\mu \varOmega^\dagger(x_n)} \varDelta x^\mu \notag\\
+  &= 1 + ig \varOmega(x_n) A_\mu(x_n) \varOmega^\dagger(x_n+1) \varDelta x^\mu + \varOmega(x_n)\Big\{\varOmega^\dagger(x_{n + 1}) - \varOmega^\dagger(x_n) + \mathscr{O}((\varDelta x)^2)\Big\} \notag\\
+  &= \varOmega(x_n)\varOmega^\dagger(x_{n+1}) + ig \varOmega(x_n)A_\mu(x_n) \varOmega^\dagger(x_n+1) \varDelta x^\mu + \mathscr{O}((\varDelta x)^2) \notag \\p
+  &= \varOmega(x_n) \Big\{1 + ig A_\mu(x_n) \varDelta x^\mu\Big\} \varOmega^\dagger(x_n) + \mathscr{O}((\varDelta x)^2)
+\end{align}
+である．ここで微分項が満たす関係式 $\partial_\mu \varOmega^\dagger(x) \varDelta x^\mu = \varOmega(x_{n+1}) - \varOmega(x_n) + \mathscr{O}((\varDelta x)^2)$ を用いて展開している．
+以上より，Wilson ラインは次の意味で共変的に変換する．
+\begin{align}
+  U'_\mu(x, y) &= P \, \exp{ig \int_x^y \dd s^\mu \, A'_\mu(s)} = \lim_{N \to \infty} \prod_{n = 0}^{N-1} \Big\{1 + ig A'_\mu(s_n) \varDelta s^\mu\Big\} \notag\\
+  &= \varOmega(s_0) \lim_{N \to \infty} \prod_{n = 0}^{N-1} \Big\{1 + ig A'_\mu(s_n) \varDelta s^\mu\Big\} \varOmega^\dagger(s_N) = \varOmega(s) = \varOmega(x) U(x,y) \varOmega^\dagger(y).
+\end{align}
+
+いま，格子上の場の理論に戻る．
+ゲージ場 $A_\mu(x)$ は時空点 $x$ に依存し，また，方向 $\mu$ にも依存するので，これまでに説明されたように定義される Wilson ラインに相当するものを格子の各リンク上に定義するのがよい．
+ゲージ場 $A_\mu(x)$ そのものをリンク上に定義するというわけではないということに注意する．
+理由は連続時空上の場の理論との対応を考えれば明白である．
+いま，格子間隔を十分小さい $a$ であらわすことにすると，格子点 $n$ から方向 $\mu$ に伸びるリンク上に定義される Wilson ライン $U_{\mu,n}$ を次で定める．
+\begin{align}
+  U_{\mu,n} = U_\mu(an, a(n+\hat{\mu})) = e^{igaA_\mu(a(n+\hat{\mu}/2))}, \quad U_{\mu,n}^\dagger = U_{-\mu, n + {\mu}} \label{eq:wl-link}
+\end{align}
+格子ゲージ理論においては $A_\mu$ よりも $U_{\mu,n}$ がより基本的な量として扱われ，$U_{\mu,n}$ をゲージ場と呼んだりする．
+以降の格子上の場の理論の文脈では $A_\mu$ はほとんど登場しない．
+ゲージ場 $U_{\mu,n}$ の共変性は格子上では次のように書ける．
+\begin{align}
+  U_{\mu,n} \longmapsto {U'}_{\mu,n} = \varOmega_n U_{\mu,n} {\varOmega_{n+{\mu}}}^\dagger; \quad \varOmega_n \in \mathrm{SU}(N_\mathrm{c}).
+\end{align}
+これらの定義の下でリンク上に定義された Wilson ラインの積は次の変換を受ける．
+\begin{align}
+  &U_{{\mu_1},n} U_{\mu_2}^{n+\mu_1}U_{{\mu_3},{n+\mu_1+\mu_2}} \cdots U_{{\mu_k},{m-\mu_k}} \notag \\
+  &\quad\quad\quad\quad\longmapsto \varOmega_n U_{{\mu_1},n} {\varOmega_{n+{\mu_1}}}^\dagger {\varOmega_{n+{\mu_1}}} U_{{\mu_2},{n+\mu_1}} {\varOmega_{n+\mu_1+\mu_2}}^\dagger \cdots \varOmega_{m-\mu_k}U_{{\mu_k},{m-\mu_k}}{\varOmega_{m}}^\dagger \notag\\
+  &\quad\quad\quad\quad\quad\quad\quad= \varOmega_n U_{{\mu_1},n} U_{{\mu_2},{n+\mu_1}} U_{{\mu_3},{n+\mu_1+\mu_2}} \cdots U_{{\mu_k},{m-\mu_k}} {\varOmega_{m}}^\dagger.
+\end{align}
+ここで，閉じたループ上の Wilson ライン（Wilson ループ） を考えてみる．
+始点 $n$ と終点 $m$ が同じになるのだから，共変性は次の形で書ける．
+\begin{align}
+  &U_{{\mu_1},n} U_{{\mu_2},{n+\mu_1}} U_{{\mu_3},{n+\mu_1+\mu_2}} \cdots U_{{\mu_k},{n-\mu_k}} \notag \\
+  &\quad\quad\quad\quad\longmapsto \varOmega_n U_{{\mu_1},n} U_{{\mu_2},{(n+\mu_1)}}U_{{\mu_3},{n+\mu_1+\mu_2}} \cdots U_{{\mu_k},{n-\mu_k}} \varOmega_n^\dagger.
+\end{align}
+Wilson ループの $\Tr$ を取ったものがゲージ不変であるのは明らかである．
+\begin{align}
+  &\Tr \Big\{U_{{\mu_1},n} U_{\mu_2}^{(n+\mu_1)}U_{{\mu_3},{n+\mu_1+\mu_2}} \cdots U_{{\mu_k},{n-\mu_k}}\Big\} \notag \\
+  &\quad\quad\quad\quad\longmapsto \Tr \Big\{\varOmega_n U_{{\mu_1},n} U_{{\mu_2},{n+\mu_1}}U_{{\mu_3},{n+\mu_1+\mu_2}} \cdots U_{{\mu_k},{n-\mu_k}} \varOmega_n^\dagger\Big\} \notag\\
+  &\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad= \Tr \Big\{ U_{{\mu_1},n} U_{{\mu_2},{n+\mu_1}} U_{{\mu_3},{n+\mu_1+\mu_2}} \cdots U_{{\mu_k},{(n-\mu_k)}} \Big\}.
+\end{align}
+ppここで，$\Tr$ の巡回性を用いている．
+
+\subsubsection{格子ゲージ作用}
+リンク上に定義された Wilson ラインとそれから定義される格子上の Wilson ループでいかにしてゲージ不変な作用を構成できるかを考えてみる．
+もっとも単純には，格子上のすべての Wilson ループを集めてくればよい．
+\begin{align}
+  S_\mathrm{g} = \sum_{^\forall W} \beta_W \Tr W.
+\end{align}
+ただし，$W$ は格子上のすべての Wilson ループである．
+ナイーブには連続極限ではすべてのループは微小なループに帰するのであるから，いま，最小の Wilson ループである単位格子上に定義された Wilson ループ（プラケット）を持ってくる．
+いま，プラケットを $W_{\mu\nu, n}^{1\times 1}$ であらわすことにする．
+つまり，リンク上の Wilson ラインで書けば
+\begin{align}
+  W_{\mu\nu, n}^{1\times 1} = U_{\mu,n} U_{\nu,n+\mu}U^\dagger_{\mu,n+\nu} U^\dagger_{\nu,n}
+\end{align}
+である．
+するとゲージ場の作用 $S_\mathrm{g}$ は
+\begin{align}
+  S_\mathrm{g} = \sum_{n, \mu \ne \nu} \beta \Tr W_{\mu\nu, n}^{1\times 1}
+\end{align}
+と書ける．
+
+次に，連続な時空を考える極限，つまり，格子間隔 $a \to 0$ の極限で，これが連続時空上の場の理論のゲージ場の作用を再現するかをみる．
+そのために連続時空上の場の理論と格子上の場の理論を結びつける式 \eqref{eq:wl-link}
+\begin{align}
+  U_{\mu,n} = U_\mu(an, a(n+\hat{\mu})) = e^{igaA_\mu(a(n+\hat{\mu}/2))}
+\end{align}
+に戻る．
+まず，$\Tr W_{\mu\nu, n}^{1\times 1}$ を計算する．いま，便宜上 $n_\mathrm{c} = n + \hat{\mu}/2 + \hat{\nu}/2$ を定義しておく．
+\begin{align}
+  \Tr W_{\mu\nu, n}^{1\times 1} &= \Tr \Big[
+    e^{iga A_\mu(a(n + \hat{\mu}/2))}
+    e^{iga A_\nu(a(n + \hat{\mu} + \hat{\nu}/2))}
+    e^{-iga A_\mu(a(n + \hat{\nu} + \hat{\mu}/2))}
+    e^{-iga A_\nu(a(n + \hat{\nu}/2))}
+    \Big] \notag\\
+  &\sim \Tr \Big[e^{iga\qty{A_\mu(a(n_\mathrm{c} - \hat{\nu}/2)) + A_\nu(a(n_\mathrm{c} + \hat{\mu}/2)) + iga\qty[A_\mu(an_\mathrm{c}), A_\nu(an_\mathrm{c})]/2 + \cdots}} \notag\\
+    &\quad\quad\quad\quad\quad\quad\quad \times e^{-iga\qty{A_\mu(a(n_\mathrm{c} + \hat{\nu}/2)) + A_\nu(a(n_\mathrm{c} - \hat{\mu}/2)) - iga\qty[A_\mu(an_\mathrm{c}), A_\nu(an_\mathrm{c})]/2 + \cdots}}\Big] \notag\\
+  &= \Tr \Big[e^{iga\qty{A_\nu(a(n_\mathrm{c} + \hat{\mu}/2)) - A_\nu(a(n_\mathrm{c} - \hat{\mu}/2)) - A_\mu(a(n_\mathrm{c} + \hat{\nu}/2)) + A_\mu(a(n_\mathrm{c} - \hat{\nu}/2)) + iga\qty[A_\mu(an_\mathrm{c}), A_\nu(an_\mathrm{c})] + \cdots}}\Big].
+\end{align}
+である．
+Baker–Campbell–Hausdorff 公式を用いている．
+ここで，場の強さ $F_{\mu\nu}$ の定義を思い出すと
+\begin{align}
+  F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + ig \qty[A_\mu, A_\nu]
+\end{align}
+で，格子上での表現は
+\begin{align}
+  F_{\mu\nu}(n_\mathrm{c})
+  &= \frac{A_\mu(a(n_\mathrm{c} + \hat{\nu}/2)) - A_\mu(a(n_\mathrm{c} - \hat{\nu}/2))}{a} \notag\\
+  &\quad\quad\quad\quad\quad\quad-\frac{A_\nu(a(n_\mathrm{c} + \hat{\mu}/2)) - A_\nu(a(n_\mathrm{c} - \hat{\mu}/2))}{a} + ig \qty[A_\mu(n_\mathrm{c}), A_\nu(n_\mathrm{c})]\notag\\
+\end{align}
+である．
+よって，
+\begin{align}
+  \Tr W_{\mu\nu, n}^{1\times 1}
+  &= \Tr \Big[ e^{iga^2 F_{\mu\nu}(n_\mathrm{c}) + \cdots} \Big]
+  \sim \Tr \Big[ I + iga^2 F_{\mu\nu}(n_\mathrm{c}) + \cdots - \frac{g^2a^4}{2} \big\{F_{\mu\nu}(n_\mathrm{c})\big\}^2 + \cdots\Big] \notag\\
+  &= \Tr I - \frac{g^2a^4}{2} \Tr \big\{F_{\mu\nu}(n_\mathrm{c})\big\}^2
+\end{align}
+と書ける．
+ここで，SU(3) の Lie 代数に値を取るものの $\Tr$ が $0$ になる事実を用いて，また，$a^5$ 以上に比例する項を無視すれば
+\begin{align}
+  S_\mathrm{g} = \sum_{n, \mu \ne \nu} \beta \qty[\Tr I - \frac{g^2a^4}{2}\big\{F_{\mu\nu}(n_\mathrm{c})\big\}^2]
+\end{align}
+と書ける．
+ここで作用の定数分の冗長性を鑑みると
+\begin{align}
+  S_\mathrm{g} = - \sum_{n, \mu < \nu} a^4 \cdot \beta g^2 \Tr F_{\mu\nu}(n_\mathrm{c})F^{\mu\nu}(n_\mathrm{c})
+\end{align}
+としてよい．
+ここで，$\beta = 1/g^2$ とおけば，連続極限では
+\begin{align}
+  S_\mathrm{g} = -\sum_{n, \mu < \nu} a^4 \cdot \beta g^2 \Tr F_{\mu\nu}(n_\mathrm{c})F^{\mu\nu}(n_\mathrm{c}) \longrightarrow
+  -\int \dd^4x \, \Tr F_{\mu\nu}(x)F^{\mu\nu}(x)
+\end{align}
+となり，見慣れた連続理論におけるゲージ場の作用が再現される．
+
+基本的にはここまででみたプラケット作用
+\begin{align}
+  S_\mathrm{g} = -\sum_{n, \mu \ne \nu} \beta \Tr W_{\mu\nu, n}^{1\times 1}
+\end{align}
+が格子 QCD におけるゲージ場の作用となる．
+しかし，実際に行われる計算においては有限の大きさの格子を用いるためプラケットだけでゲージ場の作用を構成したことによる効果が生じる．
+そこで，実際には計算の制度を上げるために長方形のループ $W_{\mu\nu, n}^{1\times 2}$ の項も付け加えたりする．
+本研究で用いたゲージ場の作用もそのようなものである．
+
+\subsection{格子上のフェルミオン場}
+次に，格子上にいかにしてフェルミオン場を定めるかをみる．
+この節の内容は文献 \cite{Aoki2005,Kashiwa2025,Gattringer2010} を参考にしている．
+
+\subsubsection{ナイーブな格子フェルミオン作用}
+ここでもまた，格子上にゲージ場を定義するためのヒントを，連続時空上の場の理論から得ることにする．
+まず，連続時空上の場の理論におけるフェルミオンの作用は次の形で与えられるのであった．
+\begin{align}
+  S_\mathrm{f} = \int \dd^4x \, \overline{\psi}(x) \qty(\gamma_\mu D_\mu + m) \psi(x).
+\end{align}
+ただし，$\overline{\psi}(x),\,\psi(x)$ は フェルミオン場 $D_\mu = \partial_\mu + ig A_\mu$ は共変微分である．
+ここで，共変微分が何を意味するかを復習する．
+ゲージ変換
+\begin{align}
+  \psi(x) \mapsto \psi'(x) = e^{ig \, \theta^a(x) T_a} \psi(x)
+\end{align}
+は時空上の各点 $x$ で個別の基底を設定することを意味する．
+そのため，離れた 2 点を関係づけるためには「平行移動」を改めて定義する必要がある．
+そこでゲージ場 $A_\mu(x)$ を次の形式で導入するのであった．
+\begin{align}
+  \psi_{\parallel}(x + \dd x) = \Big\{1 + ig A_\mu(x)\dd x^\mu\Big\} \psi(x) \sim e^{ig A_\mu(x) \,\dd x^\mu} \psi(x).
+\end{align}
+いま，この共変微分を格子上に定義しなければならない．
+格子上ではゲージ場 $A_\mu(x)$ よりも $U_{\mu,n} = e^{igA_\mu(a(n + \hat{\mu}/2))}$ が基本的な量であった．
+そこで，共変微分を $U_{\mu,n}$ を用いて表す方法を考える．
+次の Taylor 展開
+\begin{align}
+  \psi(a(n \pm \hat\mu)) &= \psi(an) \pm a \partial_\mu \psi(an) + \frac{a^2}{2} \qty(\partial_\mu)^2 \psi(an) + \cdots, \\
+  e^{igaA_\mu(a(n \pm \hat\mu/2))} &= 1 + iga A_\mu(a(n \pm \hat\mu/2)) + \frac{a^2}{2}\qty(ig)^2\qty{A_\mu(a(n \pm \hat\mu/2))}^2 + \cdots
+\end{align}
+が可能であって
+\begin{align}
+  e^{igaA_\mu(a(n \pm \hat\mu/2))} \psi(a(n \pm \hat\mu)) = \psi(an) \pm a D_\mu \psi(an) + \frac{a^2}{2} \qty(D_\mu)^2 \psi(an) + \cdots
+\end{align}
+と書けることがわかる．
+ここから
+\begin{align}
+  D_\mu\psi(an) &= \frac{e^{igaA_\mu(a(n + \hat\mu/2))} \psi(a(n + \hat\mu)) - e^{igaA_\mu(a(n - \hat\mu/2))} \psi(a(n- \hat\mu))}{2a} \\
+  \big(D_\mu\big)^2\psi(an) &= \frac{e^{igaA_\mu(a(n + \hat\mu/2))} \psi(a(n + \hat\mu)) + e^{igaA_\mu(a(n - \hat\mu/2))} \psi(a(n - \hat\mu)) - \psi(an)}{a^2} \label{eq:second-covariant-derivative}
+\end{align}
+との関係を得る．
+つまり，格子上に共変微分を定義するには
+\begin{align}
+  \frac{U_{\mu, n} \psi_{n + \hat{\mu}} - U_{-\mu, n}\psi_{n-\hat{\mu}}}{2a}
+\end{align}
+とすればよいことがわかる．
+以上をふまえると，ナイーブには次のようにして格子上のフェルミオン場の作用を定義できる．
+\begin{align}
+  S_\mathrm{f} = \sum_n a^4 \overline{\psi}_n \qty(\gamma_\mu \frac{U_{\mu,n}\psi_{n + \hat\mu} - U_{-\mu,n}\psi_{n-\hat{\mu}}}{2a} + m \psi_n). \label{eq:fermion-action}
+\end{align}
+格子 QCD においては無次元化された量を扱うことが多い．そこで無次元化した質量 $M = ma$ と無次元化したフェルミオン場 $\psi' = a^{3/2} \psi$ でこの作用を書き直しておく．
+\begin{align}
+  S_\mathrm{f} = \frac{1}{2} \sum_{n} \overline{\psi}_n \sum_{\mu} \qty(\gamma_\mu U_{\mu, n} \psi_{n+\hat{\mu}}  - \overline{\psi}_{n}\gamma_\mu U_{-\mu, n}\psi_{n-\hat{\mu}}) + M \sum_{n} \overline{\psi}_n \psi_n.
+\end{align}
+加えていま，これをフェルミオン場の二次形式で書き直す．
+次の関係に注意する．
+\begin{align}
+  \psi_{n + \hat{\mu}} = \sum_{m} \delta_{m, n + \hat{\mu}} \psi_m, \quad
+  \psi_{n - \hat{\mu}} = \sum_{m} \delta_{m, n - \hat{\mu}} \psi_m.
+\end{align}
+すると，ナイーブに導出された格子上のフェルミオン場の作用は
+\begin{align}
+  S_\mathrm{f} = \sum_{m, n} \overline{\psi}_n \qty(\sum_{\mu}\gamma_\mu \frac{U_{\mu, n} \delta_{m, n+\hat{\mu}} - U_{-\mu, n} \delta_{m, n-\hat{\mu}}}{2} + M\delta_{m,n}) \psi_m
+\end{align}
+と書ける．
+ここで Dirac 演算子 $D_{m,n}$ を定義すると
+\begin{align}
+  S_\mathrm{f} = \sum_{m, n} \overline{\psi}_n D_{m, n} \psi_m; \quad D_{m, n} = \sum_{\mu}\gamma_\mu \frac{U_{\mu, n} \delta_{m, n+\hat{\mu}} - U_{-\mu, n} \delta_{m, n-\hat{\mu}}}{2} + M\delta_{m,n}
+\end{align}
+である．
+これが，ナイーブに導出される格子上のフェルミオン場の作用である．
+
+\subsubsection{フェルミオン・ダブラー}
+先述のナイーブに導出された格子上のフェルミオン作用は問題をはらんでいる．
+実は先述の作用はそのままの形では余計に多くの粒子を記述してしまう．
+それらの余計に生じる粒子はフェルミオン・ダブラーと呼ばれ，また，この問題のことをダブリング問題という．
+以下ではまず，この事実をみることにする．
+簡単のためゲージ場がない場合を考える．
+つまり，格子上のすべてのリンクで $U_{\mu,n} = I$ であって，作用が次で与えられる場合を考える．
+\begin{align}
+  S_\mathrm{f} = \sum_{m, n} \overline{\psi}_n D_{m, n} \psi_m; \quad D_{m, n} = \sum_{\mu}\gamma_\mu \frac{\delta_{m, n+\hat{\mu}} - \delta_{m, n-\hat{\mu}}}{2} + M\delta_{m,n}. \label{eq:naive-fermion-action-no-gauge}
+\end{align}
+この作用に支配される系の物理を見るべく，まずは Feynman 伝播関数 $S_{m,n}$ を見る．
+この場合
+\begin{align}
+  S_{m,n} = \int_{-\pi}^{\pi} \frac{\dd^4p}{\qty(2\pi)^4} \, \frac{e^{ip \cdot (n -m)}}{{\displaystyle i\sum_\mu \gamma_\mu \sin p_\mu + M}}
+\end{align}
+である．
+ただし，いま，成分ごとに書いているのは格子点の空間でのみであって，被積分関数は単なる数の逆数ではなくスピノルの空間では逆行列を考えていることに注意する．
+これが Feynman 伝播関数であることは，その定義の通り $S_{m,n}$ が $D_{m,n}$ の逆行列になっていることから確かめられる．
+いま，運動量空間に移ると
+\begin{align}
+  D_{m,n} &= \sum_{\mu} \gamma_\mu \int_{-\pi}^{\pi} \frac{\dd^4p}{\qty(2\pi)^4} \frac{e^{ip \cdot (n+\hat{\mu}-m)} - e^{ip \cdot (n-\hat{\mu}-m)}}{2} + M \int_{-\pi}^{\pi} \frac{\dd^4p}{(2\pi)^4}e^{ip \cdot (n-m)} \notag\\
+  &= \int_{-\pi}^{\pi} \frac{\dd^4p}{\qty(2\pi)^4} e^{ip\cdot (n-m)} \widetilde{D}(p); \quad \widetilde{D}(p) = i \sum_\mu \gamma_\mu\sin p_\mu  + M
+\end{align}
+である．
+時空が格子化されていることによって，$e^{i(p + 2\pi \ell)\cdot n} = e^{ip \cdot n}; \, \ell \in \mathbb{Z}$ となり，積分範囲を$\qty[-\pi, \pi]$ とすればすべての基底を尽くすことができることに注意する．
+また，このような定義の下で，すでに示した Feynman 伝播関数は
+\begin{align}
+  S_{m,n} = \int_{-\pi}^{\pi} e^{ip \cdot (n-m)} \qty{\widetilde{D}(p)}^{-1}
+\end{align}
+と書ける．
+このとき，\eqref{eq:naive-fermion-action-no-gauge} より
+\begin{align}
+  \sum_{n} D_{m,n} S_{n,k} &= \sum_{\mu}\gamma_\mu \frac{S_{m-\hat\mu, k} - S_{m+\hat\mu, k}}{2} + MS_{m,k}
+\end{align}
+pであるが，これに $S_{m-\hat\mu,k}$ や$S_{m+\hat\mu,k}$ にすでに示した Feynman 伝播関数の具体形を代入すると
+\begin{align}
+  \sum_n D_{m,n}S_{n,k} &= \int_{-\pi}^{\pi} \frac{\dd^4p}{\qty(2\pi)^4} \, e^{ip \cdot (k-m)} \widetilde{D}(p) \qty{\widetilde{D}(p)}^{-1} \notag\\
+  &= \frac{\sin (k-m) \pi}{(k-m) \pi} = 0 \quad \mathrm{for} \quad m = k, \quad \mathrm{otherwise} \quad 1
+\end{align}
+つまり，$S_{m,k}$ は実際に $D_{m,n}$ の逆行列である．
+
+この Feynman 伝播関数から導かれる物理をみる．
+Feynman 伝播関数の Lehmann 表示などを鑑みると Feynman 伝播関数の極は 1 粒子状態の分散関係を導くことに注目して
+\begin{align}
+  \sum_\mu \gamma_\mu \sin p_\mu + M = 0
+\end{align}
+を考える．
+いま，簡単のために質量 $M = 0$ の場合を考える．
+すると，分散関係として
+\begin{align}
+  p_\mu = (0, 0, 0, 0), \, (\pi, 0, 0, 0), \, (0, \pi, 0, 0), \, \cdots, \, (\pi, \pi, \pi, \pi)
+\end{align}
+の合計 16 個の関係式が得られる．
+連続時空上の場の理論の場合を思い出すと $M = 0$ の場合の分散関係式は $p_\mu = 0$ のみであった．
+つまり，ナイーブに導出された格子上のフェルミオン作用は Feynman 伝播関数を見る限り，余計に 15 個の粒子を記述していることになる．
+この余計に記述される粒子をダブラーといい，この問題をダブリング問題という．
+
+\subsubsection{Wilson フェルミオンによるダブリング問題の解消}
+ダブリング問題を解決する方法として Wilson フェルミオンの方法がある．
+この問題を解決するべく，Wilson は出発点とする連続時空上の場の理論のフェルミオン場の作用として，次を採用することにした．
+\begin{align}
+  S_\mathrm{f} = \int_{-\pi}^{\pi} \dd^4x \, \overline{\psi}(x) \qty(\gamma_\mu D_\mu + m) \psi(x) + S_\mathrm{W}; \quad S_\mathrm{W} = - \frac{ar}{2}\int \dd^4 x \, \overline{\psi}(x) \qty(D_\mu)^2 \psi(x).
+\end{align}
+ただし，$a$ は格子間隔として導入するカットオフ，$r$ は新たに導入したパラメーターであって，Wilson パラメーターと呼ぶ．
+連続極限 $a \to 0$ では，新たに導入された第 2 項 $S_\mathrm{W}$ は効かなくなるので，このような項を付け加えるのは問題ないはずである．
+
+ここでもまた，すでに示した方法とどうような方法によって，この作用を格子化することを考える．
+いま，\eqref{eq:second-covariant-derivative} を思い出すと Wilson 項に含まれる 2 階の共変微分の格子上の表現は次のようになるであろう．
+\begin{align}
+  \frac{U_{\mu, n} \psi_{n+\hat\mu} + U_{-\mu, n} \psi_{n - \hat\mu} - \psi_n}{a^2}.
+\end{align}
+この事実を鑑みると，Wilson 項は格子上では
+\begin{align}
+  S_\mathrm{W} = -\frac{ar}{2}\sum_n a^4 \overline{\psi}_n \sum_\mu \qty(\frac{U_{\mu, n} \psi_{n+\hat\mu} + U_{-\mu, n} \psi_{n - \hat\mu} - 2\psi_n}{a^2}) \psi_n
+\end{align}
+となる．
+これまで同様，無次元化された場で表現すると
+\begin{align}
+  S_\mathrm{W} &= -\frac{r}{2} \sum_n \overline{\psi}_n \sum_\mu \big(U_{\mu, n} \psi_{n + \hat{\mu}} - 2\psi_n + U_{-\mu,n} \psi_{n - \hat{\mu}}\big) \notag\\
+  &= -r\sum_{m,n} \overline{\psi}_n \sum_\mu\qty(\frac{U_{\mu,n}\delta_{m, n+\hat{\mu}} + U_{-\mu, n}\delta_{m,n-\hat{\mu}}}{2} - \delta_{m,n}) \psi_m
+\end{align}
+と表現される．
+したがって，Wilson 項が追加されたフェルミオン場の作用 $S_\mathrm{f}$は次の形式を持つ．
+\begin{align}
+  S_\mathrm{f} = \sum_{m, n} \overline{\psi}_n D_{m,n} \psi_m; \quad D_{m,n} = \sum_{\mu}\frac{\qty(r - \gamma_\mu)U_{\mu, n} \delta_{m, n+\hat{\mu}} - \qty(r + \gamma_\mu)U_{-\mu, n} \delta_{m, n-\hat{\mu}}}{2} + \qty(M + 4r)\delta_{m,n}.
+\end{align}
+
+このフェルミオン場の格子作用によって，いかにしてダブリング問題が解消されるかをみる．
+前節と同様にゲージ場がない場合，つまり
+\begin{align}
+  S_\mathrm{f} = \sum_{m, n} \overline{\psi}_n D_{m,n} \psi_m; \quad D_{m,n} = \sum_{\mu}\frac{\qty(r - \gamma_\mu)\delta_{m, n+\hat{\mu}} - \qty(r + \gamma_\mu) \delta_{m, n-\hat{\mu}}}{2} + \qty(M + 4r)\delta_{m,n}.
+\end{align}
+なる作用で記述される系を考える．
+Feynman 伝播関数 $S_{m,n}$ を考える．
+この場合
+\begin{align}
+  S_{m,n} = \int_{-\pi}^{\pi} \frac{\dd^4p}{\qty(2\pi)^4} \frac{e^{ip \cdot (m-n)}}{{\displaystyle i\sum_\mu \gamma_\mu \sin p_\mu + M + r\sum_{\mu}\qty(1 - \cos p_\mu)}}
+\end{align}
+である．
+ここでも，被積分関数は単なる数の逆数ではなく，スピノルの空間では逆行列を考えていることに注意する．
+$D_{m,n}$ は運動量空間で展開すると
+\begin{align}
+  D_{m, n} = \int_{-\pi}^{\pi} \frac{\dd^4p}{(2\pi)^4} e^{ip \cdot (m - n)} \widetilde{D}(p); \quad \widetilde{D}(p) = i \sum_{\mu} \gamma_\mu \sin p_\mu + M + r\sum_{\mu} \qty(1 - \cos p_\mu)
+\end{align}
+である．
+いま，ナイーブに導出された格子上のフェルミオン作用の場合とまったく同じように，$S_{m,n}$ が $D_{m,n}$ の逆行列になっていることを確かめることができる．
+
+いま，この Feynman 伝播関数が導く物理をみる．
+Feynman 伝播関数をみると Wilson 項の寄与は質量 $M$ に対して ${\displaystyle r \sum_{\mu}(1 - \cos p_\mu)}$ のシフトを与えている．
+実はこの質量のシフトによりダブラーの質量を十分に大きくすることによって，考えている系のカットオフスケールでダブラーが励起できないようにするのが Wilson フェルミオンによるダブリング問題の解消の基本的な考え方である．
+ナイーブに導出された格子上のフェルミオン場の場合と同じように質量 $M = 0$ の場合を考える．
+すると，この作用が記述する粒子は Wilson 項の寄与によって，次の運動量に依存する質量 $M'$ を持つようになる．
+\begin{align}
+  M' = r\sum_\mu (1 - \cos p_\mu).
+\end{align}
+対応する物理スケールでの質量は
+\begin{align}
+  m' = \frac{r}{a} \sum_\mu (1 - \cos p_\mu a)
+\end{align}
+である．
+ただし，物理スケールの運動量として無次元の運動量と同じ記号を用いていることに注意．
+連続時空上の場の理論に現れる物理的な粒子 $p_\mu = (0, 0, 0, 0)$ の付近では，この質量は
+\begin{align}
+  m' \sim  \frac{r}{a} \sum_\mu (1 - \cos 0) = 0
+\end{align}
+であって，適切に物理的粒子を記述できている．
+一方，例えば，ダブラー $p_\mu = (\pi/a, 0, 0, 0)$ は
+\begin{align}
+  m' \sim \frac{r}{a} \sum_\mu (1 - \cos \pi) = \frac{2r}{a}
+\end{align}
+なる質量を持つようになる．
+つまり，ダブラーは格子化によって導入されるカットオフスケールと同程度の質量を持つようになり，低エネルギーで励起できなくなる．
+このようにして，Wilson 項を導入することによってダブラーに大きな質量を与えることでダブラーが低エネルギーの物理に寄与できないようにするのが Wilson フェルミオンによるダブリング問題の解決であり，これをダブラーの分離と呼ぶ．
+
+\bigskip
+\noindent
+\textbf{}
+\quad
+
+%% \subsubsection{クローバー改良作用}
+
+\subsection{経路積分と格子 QCD 数値計算}
+最後に，格子 QCD 数値計算において，なにをどのように計算しているのかについて概念的な説明をする．
+まず，計算したい物理量 $O(\psi, \overline{\psi}, U)$ を経路積分の形式で表すと
+\begin{gather}
+  \ev{O\qty(\psi, \overline{\psi}, U)} = \frac{1}{Z}\int \qty[\dd U, \dd \psi, \dd \overline{\psi}] \, O(\psi, \overline{\psi}, U)\, e^{-S\qty[\psi, \overline{\psi}, U]} \notag\\
+  S\qty[\psi, \overline{\psi}, U] = S_\mathrm{g}\big[U\big] + S_\mathrm{f}\qty[\psi, \overline{\psi}, U], \quad Z = \int \qty[\psi, \overline{\psi}, U] e^{-S}
+\end{gather}
+である．
+ここで，連続時空上の場の理論では $A$ に関する積分であったものを $U$ に関する積分に変更していることに注意する．
+これは連続時空上の場の理論における経路積分を直接読み替えたものではなく，格子上の場の理論においては，この積分で期待値を定義していると考えるべきである．
+
+フェルミオン作用 $S_\mathrm{f}$ は $\psi$ の二次形式として記述できるのであった．
+そのことから $\psi, \overline{\psi}$ に関する積分は解析的に実行可能であることを鑑みると，次の変形が有用である．
+\begin{align}
+  \ev{O\qty(\psi, \overline{\psi}, U)} = \frac{1}{Z} \int \qty[\dd U] \, \qty{\int \qty[\dd \psi, \dd \overline{\psi}] \, O(\psi, \overline{\psi}, U) \, e^{-S_\mathrm{f}\qty[\psi, \overline{\psi}, U]}} \, e^{-S_\mathrm{g}\qty[\psi, \overline{\psi}, U]}.
+\end{align}
+中括弧内部が解析的に計算可能な部分である．
+その計算を実行すると
+\begin{align}
+  \ev{O\qty(\psi, \overline{\psi}, U)} = \frac{1}{Z} \int \qty[\dd U] \, O'(U) \, \det D(U) \, e^{-S_\mathrm{g}\qty[\psi, \overline{\psi}, U]}
+\end{align}
+の形で書けることがわかる．
+ただし，$D(U) = \qty(D_{m,n})$ は作用を二次形式で書いたときの Dirac 演算子である．
+これは，確率分布 $\det D(U) \, e^{-S_\mathrm{g}\qty[U]}/Z$ の下での $O'(U)$ の期待値であると解釈できる．
+すると，実際の数値計算においては確率分布 $\det D(U) \, e^{-S_\mathrm{g}\qty[U]}/Z$ からサンプルされた $U$ に対して $O'(U)$ を計算し，それの平均値を考えることで目的の物理量 $\ev{O(\psi, \overline{\psi}, U)}$ を計算できるという寸法である．
+
+\newpage
+\section{第一原理計算によるクォーク数密度の空間相関の計算}
+ここでは，実際の数値計算のための準備と実際に行った計算に関する詳細な説明を行う．
+まず，カラーとフレーバーの自由度を無視した系で，クォーク数密度の空間相関が Wick 縮約によって連結部分と非連結部分に分離できることを示し，そのあとにそれをフレーバー数 $N_\mathrm{f} = 2$ の場合に拡張し，実際の計算で用いる形式を示す．
+
+加えて，数値計算における詳細な条件，また，数値計算プログラムの実装に関する概念的な説明を記す．
+
+\subsection{計算する物理量}
+我々が格子 QCD 数値シミュレーションで測定したのは，u クオーク，d クォークを含む $N_\mathrm{f} = 2$ 有限温度 QCD において，アイソスピン対称性 $m_\mathrm{u} = m_\mathrm{d}$ を課したクォーク数密度の空間相関である．
+つまり，計算するのは
+\begin{align}
+  \ev{\rho_m\rho_n}; \quad \rho_n = \sum_{f = \mathrm{u,d}} \overline{\psi}^{(f)}_n \gamma_0 \psi^{(f)}_n
+\end{align}
+である．
+フレーバーを明示的に書くと
+\begin{align}
+  &\sum_{f = \mathrm{u,d}} \sum_{f'=\mathrm{u,d}} \ev{\overline{\psi}^{(f)}_m \gamma_0 \psi^{(f)}_m \overline{\psi}^{(f')}_n \gamma_0 \psi^{(f')}_n} \notag\\
+  &\quad\quad\quad= \ev{\overline{\psi}^{(\mathrm{u})}_m \gamma_0 \psi^{(\mathrm{u})}_m \overline{\psi}^{(\mathrm{u})}_n \gamma_0 \psi^{(\mathrm{u})}_n}
+  +\ev{\overline{\psi}^{(\mathrm{d})}_m \gamma_0 \psi^{(\mathrm{d})}_m \overline{\psi}^{(\mathrm{d})}_n \gamma_0 \psi^{(\mathrm{d})}_n} \notag\\
+  &\quad\quad\quad\quad\quad\quad+\ev{\overline{\psi}^{(\mathrm{u})}_m \gamma_0 \psi^{(\mathrm{u})}_m \overline{\psi}^{(\mathrm{d}')}_n \gamma_0 \psi^{(\mathrm{d})}_n}
+  +\ev{\overline{\psi}^{(\mathrm{d})}_m \gamma_0 \psi^{(\mathrm{d})}_m \overline{\psi}^{(\mathrm{u})}_n \gamma_0 \psi^{(\mathrm{u})}_n} \label{eq:density-correlator}
+\end{align}
+となる．
+
+\subsubsection{クォーク数密度の連結部分と非連結部分への分離}
+以下では Wick 縮約によって，すでに示したクォーク数密度の空間相関を変形し，Feynman 伝播関数で表す．
+この変形は格子 QCD シミュレーションを行う上で必要不可欠である．
+というのも，我々が用いた格子ゲージ理論シミュレーションコードセット Bridge++ では Feynman 伝播関数を各物理量を計算するうえでの最小構成要素として計算するようになっているからである．
+\footnote{グラスマン数をコンピューター上に実装するのは困難を極めるためである。}
+
+まず，\eqref{eq:density-correlator} の同じフレーバーどうしでの相関の項に注目する．
+いま、スピノルの添え字、カラーの添え字を明示的に書く。
+\begin{align}
+    &\ev{
+        \sum_{c_1=1}^{N_c}
+        \sum_{s_1,s_2=1}^{4}
+        \Bigl(\overline{\psi}^{(f)}_m\Bigr)_{s_1,c_1}
+        (\gamma_0)_{s_1,s_2}
+        \Bigl(\psi^{(f)}_m\Bigr)_{s_2,c_1}
+        \sum_{c_2=1}^{N_c}
+        \sum_{s_3,s_4=1}^{4}
+        \Bigl(\overline{\psi}^{(f)}_n\Bigr)_{s_3,c_2}
+        (\gamma_0)_{s_3,s_4}
+        \Bigl(\psi^{(f)}_n\Bigr)_{s_4,c_2}
+    }
+    \notag\\
+    &=
+    \sum_{c_1,c_2=1}^{N_c}
+    \sum_{s_1,s_2,s_3,s_4=1}^{4}
+    (\gamma_0)_{s_1,s_2}
+    (\gamma_0)_{s_3,s_4}
+    \ev{
+        \Bigl(\overline{\psi}^{(f)}_m\Bigr)_{s_1,c_1}
+        \Bigl(\psi^{(f)}_m\Bigr)_{s_2,c_1}
+        \Bigl(\overline{\psi}^{(f)}_n\Bigr)_{s_3,c_2}
+        \Bigl(\psi^{(f)}_n\Bigr)_{s_4,c_2}
+    }.
+\end{align}
+$s_1, s_2, s_3, s_4$ がスピノルの添え字、$c_1, c_2$ がカラーの添え字である。
+和の中の期待値だけに着目して、Wick 縮約を考えると
+\vspace{5mm}
+\begin{align}
+  &\wick[offset=1.5em, sep=6pt]{
+      \ev{
+          \c2{\Bigl(\overline{\psi}^{(f)}_m\Bigr)_{s_1,c_1}}
+          \c1{\Bigl(\psi^{(f)}_m\Bigr)_{s_1,c_1}}
+          \c1{\Bigl(\overline{\psi}^{(f)}_n\Bigr)_{s_2,c_2}}
+          \c2{\Bigl(\psi^{(f)}_n\Bigr)_{s_2,c_2}}
+      }
+  }
+  + \wick[offset=1.5em, sep=6pt]{
+      \ev{
+          \c{\Bigl(\overline{\psi}^{(f)}_m\Bigr)_{s_1,c_1}}
+          \c{\Bigl(\psi^{(f)}_m\Bigr)_{s_1,c_1}}
+          \c{\Bigl(\overline{\psi}^{(f)}_n\Bigr)_{s_2,c_2}}
+          \c{\Bigl(\psi^{(f)}_n\Bigr)_{s_2,c_2}}
+      }
+  }
+  \notag\\
+  &\quad\quad=
+  -   \Bigl(S^{(f)}_{m,n}\Bigr)_{(s_1,s_2),(c_1,c_2)}
+      \Bigl(S^{(f)}_{n,m}\Bigr)_{(s_2,s_1),(c_2,c_1)}
+  +   \Bigl(S^{(f)}_{m,m}\Bigr)_{(s_1,s_1),(c_1,c_1)}
+      \Bigl(S^{(f)}_{n,n}\Bigr)_{(s_2,s_2),(c_2,c_2)}
+\end{align}
+である。
+ここで、フェルミオン場がグラスマン数として扱われることから負符号が出現することに注意する。
+必要に応じて $\gamma_0$ を乗じて、和を取ると結局
+\begin{align}
+    &\sum_{c_1,c_2=1}^{N_c}
+    \sum_{s_1,s_2,s_3,s_4=1}^{4}
+    (\gamma_0)_{s_1,s_2}
+    (\gamma_0)_{s_3,s_4}
+    \ev{
+        \Bigl(\overline{\psi}^{(f)}_m\Bigr)_{s_1,c_1}
+        \Bigl(\psi^{(f)}_m\Bigr)_{s_2,c_1}
+        \Bigl(\overline{\psi}^{(f)}_n\Bigr)_{s_3,c_2}
+        \Bigl(\psi^{(f)}_n\Bigr)_{s_4,c_2}
+    }_U
+    \notag\\
+    &=
+    -\sum_{c_1,c_2=1}^{N_c}
+    \sum_{s_1,s_2,s_3,s_4=1}^{4}
+    (\gamma_0)_{s_1,s_2}
+    (\gamma_0)_{s_3,s_4}
+    \Bigl(S^{(f)}_{m,n}\Bigr)_{(s_2,s_3),(c_1,c_2)}
+    \Bigl(S^{(f)}_{n,m}\Bigr)_{(s_4,s_1),(c_2,c_1)}
+    \notag\\
+    &\quad\quad\quad\quad+
+    \sum_{c_1,c_2=1}^{N_c}
+    \sum_{s_1,s_2,s_3,s_4=1}^{4}
+    (\gamma_0)_{s_1,s_2}
+    (\gamma_0)_{s_3,s_4}
+    \Bigl(S^{(f)}_{m,m}\Bigr)_{(s_2,s_1),(c_1,c_1)}
+    \Bigl(S^{(f)}_{n,n}\Bigr)_{(s_4,s_3),(c_2,c_2)}
+    \notag\\
+    &=
+    -\sum_{c_1,c_2=1}^{N_c}
+    \sum_{s_1,s_3=1}^{4}
+    \Bigl(\gamma_0 S^{(f)}_{m,n}\Bigr)_{(s_1,s_3),(c_1,c_2)}
+    \Bigl(\gamma_0 S^{(f)}_{n,m}\Bigr)_{(s_3,s_1),(c_2,c_1)}
+    \notag\\
+    &\quad\quad\quad\quad\quad\quad\quad\quad\quad+
+    \sum_{c_1=1}^{N_c}\sum_{s_1=1}^{4}
+    \Bigl(\gamma_0 S^{(f)}_{m,m}\Bigr)_{(s_1,s_1),(c_1,c_1)}
+    \sum_{c_2=1}^{N_c}\sum_{s_3=1}^{4}
+    \Bigl(\gamma_0 S^{(f)}_{n,n}\Bigr)_{(s_3,s_3),(c_2,c_2)}
+    \notag\\
+    &=
+    -\Tr\qty{
+        \gamma_0 S^{(f)}_{m,n}
+        \gamma_0 S^{(f)}_{n,m}
+    }
+    +\Tr\qty{\gamma_0 S^{(f)}_{m,m}}
+     \Tr\qty{\gamma_0 S^{(f)}_{n,n}}. \label{ff}
+\end{align}
+となる。
+明らかであるが、$\Tr$ はスピノル、カラーの両方の空間でとることを注意しておく。
+
+つづいて、異なるフレーバーどうしの相関の項を考える。
+ここでもまた、スピノル、カラーの添え字を明示的に書くと
+\begin{align}
+    &\ev{
+        \sum_{c_1=1}^{N_c}
+        \sum_{s_1,s_2=1}^{4}
+        \Bigl(\overline{\psi}^{(f)}_m\Bigr)_{s_1,c_1}
+        (\gamma_0)_{s_1,s_2}
+        \Bigl(\psi^{(f)}_m\Bigr)_{s_2,c_1}
+        \sum_{c_2=1}^{N_c}
+        \sum_{s_3,s_4=1}^{4}
+        \Bigl(\overline{\psi}^{(f')}_n\Bigr)_{s_3,c_2}
+        (\gamma_0)_{s_3,s_4}
+        \Bigl(\psi^{(f')}_n\Bigr)_{s_4,c_2}
+    }
+    \notag\\
+    &=
+    \sum_{c_1,c_2=1}^{N_c}
+    \sum_{s_1,s_2,s_3,s_4=1}^{4}
+    (\gamma_0)_{s_1,s_2}
+    (\gamma_0)_{s_3,s_4}
+    \ev{
+        \Bigl(\overline{\psi}^{(f)}_m\Bigr)_{s_1,c_1}
+        \Bigl(\psi^{(f)}_m\Bigr)_{s_2,c_1}
+        \Bigl(\overline{\psi}^{(f')}_n\Bigr)_{s_3,c_2}
+        \Bigl(\psi^{(f')}_n\Bigr)_{s_4,c_2}
+    }
+\end{align}
+であるが、フレーバーが異なる場の間では Wick 縮約が取れないことに注意すると、\eqref{ff} の第 2 項だけが出現し
+\begin{align}
+    &\sum_{c_1,c_2=1}^{N_c}
+    \sum_{s_1,s_2,s_3,s_4=1}^{4}
+    (\gamma_0)_{s_1,s_2}
+    (\gamma_0)_{s_3,s_4}
+    \ev{
+        \Bigl(\overline{\psi}^{(f)}_m\Bigr)_{s_1,c_1}
+        \Bigl(\psi^{(f)}_m\Bigr)_{s_2,c_1}
+        \Bigl(\overline{\psi}^{(f')}_n\Bigr)_{s_3,c_2}
+        \Bigl(\psi^{(f')}_n\Bigr)_{s_4,c_2}
+    }
+    \notag\\
+    &=\Tr\Bigr\{\gamma_0 S^{(f)}_{m,m}\Bigr\}
+     \Tr\qty{\gamma_0 S^{(f')}_{n,n}}
+\end{align}
+と書けることがわかる。
+
+以上の事柄と u クォークと d クォークにアイソスピン対称性を課したことにより導かれる u クォークと d クォーク間での Feynman 伝播関数の等価性を鑑みると \eqref{eq:density-correlator} は
+\begin{align}
+  \ev{\rho_m\rho_n} = -2\Tr\Bigl\{
+        \gamma_0 S^{(f)}_{m,n}
+        \gamma_0 S^{(f)}_{n,m}
+  \Bigr\}
+  +4\Tr\Bigl\{\gamma_0 S^{(f)}_{m,m}\Bigr\}
+     \Tr\qty{\gamma_0 S^{(f)}_{n,n}}
+\end{align}
+と書ける。
+フレーバーの添え字 $f$ は、$f = \mathrm{u},\mathrm{d}$ のどちらでもよい。
+それはすでに述べた通り、アイソスピン対称性より Feynman 伝播関数が共通になるからである。
+ここで、Feynman 伝播関数を図示した場合のトポロジーに対応して、この第 1 項を連結部分、第 2 項を非連結部分と呼ぶ。
+
+これで密度相関関数をコンピューター上で計算できる形に変形することができた。
+
+\subsection{格子 QCD シミュレーション}
+\subsubsection{シミュレーションの詳細}
+本研究の格子 QCD シミュレーションには格子ゲージ理論シミュレーションコードセットBridge++ を用いた．
+
+我々は 3 つの温度 $T = 0.76 \, T_\mathrm{pc}, 1.20 \, T_\mathrm{pc}, \, 1.69 \, T_\mathrm{pc}$でクォーク数密度の空間相関を調べた．
+使用した格子のサイズは $48 \times 16 \times 16 \times 4$ （時間方向のサイズが 4）である．
+理想的にはすべての空間成分格子点に関して相関関数を計算したいところであるが，計算リソースの制限上，$x$ 方向についてのみ相関を調べた．
+すでに述べた通り，格子 QCD シミュレーションにおいては生成した各ゲージ配位に対して，物理量を計算してその平均値を求めることで，実際の期待値を得る．
+
+すべての温度において $N_\mathrm{conf} = 4000$ 以上のゲージ配位の下での計算を行った．
+
+\bigskip
+\noindent
+\textbf{シミュレーション・パラメーター}
+\quad
+我々の格子 QCD シミュレーションでは RG 改良 Iwasaki ゲージ作用，$N_\mathrm{f} = 2$ クローバー改良 Wilson クォーク作用を用いた．
+\begin{gather}
+  S = \sum_{n, \mu \ne \nu} \beta \Big(c_0 \Tr W_{\mu\nu, n}^{1\times 1} + c_1 \Tr W_{\mu\nu, n}^{1 \times 2}\Big) + \sum_{f = \mathrm{u, d}}\sum_{m, n} \overline{\psi}_n^{(f)} D_{m,n} \psi_m^{(f)}; \notag\\
+  D_{m,n} = \delta_{m,n} + \kappa \sum_{\mu}\Big\{\qty(r - \gamma_\mu)U_{\mu, n} \delta_{m, n+\hat{\mu}} - \qty(r + \gamma_\mu)U_{-\mu, n} \delta_{m, n-\hat{\mu}}\Big\} - \delta_{m,n}c_{\mathrm{SW}}\kappa\sum_{\mu <\nu}\sigma_{\mu\nu}F_{\mu\nu}.
+\end{gather}
+ただし，ホッピングパラメーターと呼ばれる量 $\kappa = 1/(2M + 8r)$ を新たに定義したうえで，無次元化されていた場をさらに規格化した $\psi = \sqrt{2\kappa} \psi'$ で作用を書き直している．
+格子 QCD シミュレーションにおいては，このような規格化がなされるのが一般的である．
+これらの作用が意味することに関しては格子 QCD の理論の説明で，すでに述べた通りである．
+また，すでに述べたように我々はフレーバー空間におけるアイソスピン対称性を課しているので，$D_{m,n}$ は u クォーク，d クォークの両方に対して同一である．
+
+作用に含まれるパラメーター $\beta, \kappa, c_\mathrm{SW}$ は温度に依存する．この研究ではパラメーターのチューニングを自前で行うことはせず，論文 \cite{Ejiri2009} の TABLE I. における $m_\mathrm{PS}/m_\mathrm{V} = 0.80$ の値を用いた．
+
+ここまでに説明したすべてのパラメーターの値を表 \ref{tab:parameters} に示す．
+\begin{table}[H]
+  \caption{シミュレーション・パラメーター}
+  \label{tab:parameters}
+  \centering
+  \begin{tabular}{cccccccccccc}
+    \hline\hline
+    $T$                     & $\beta$ & $\kappa$      & $c_\mathrm{SW}$ & $c_0$   &  $c_1$    & $N_x$ & $N_y$ & $N_z$ & $N_t$ \\
+    \hline
+    $0.76 \, T_\mathrm{pc}$ & 1.50    & $0.143\,480$  &  $1.853\,545$   & $3.648$ &  $-0.331$ & $48$  & 16    & 16    & 4 \\
+    $1.20 \, T_\mathrm{pc}$ & 1.95    & $0.137\,716$  &  $1.527\,165$   & $3.648$ &  $-0.331$ & $48$  & 16    & 16    & 4 \\
+    $1.69 \, T_\mathrm{pc}$ & 2.10    & $0.135\,860$  &  $1.467\,901$   & $3.648$ &  $-0.331$ & $48$  & 16    & 16    & 4 \\
+    \hline
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsubsection{ゲージ配位の生成}
+ゲージ配位の生成には Bridge++ に付属するテストコードを用いた．
+Bridge++ 内部では \textit{test\_HMC\_Clover\_Nf2.\{yaml, cpp\}} で識別されるものである．
+これは HMC によって，すでに示した作用によって構成される確率分布からゲージ配位をサンプルする．
+
+そのときの各パラメーターはすでに示した通りで，ゲージ配位の測定は 5 軌道毎に行った．
+また，ゲージ場の生成における熱化（thermalization）は Bridge++ によってデフォルトで出力するようになっている，プラケットの格子全体での平均値を見ることによって判定した．
+すべての温度で最初に測定した 20 配位（100 軌道）前後でプラケットは一定値周りで揺らぐようになったので，HMC における最初の 20 配位を熱化段階であるとして破棄した．
+熱化以降，つまり，20 配位以上の測定を終えた後には受諾率（acceptance rate）はほとんど 100 \% となった．
+
+\subsubsection{相関関数の計算}
+相関関数の計算には Bridge++ に付属するテストコードを独自に改変したものを用いた．
+出発点としたのは \textit{test\_Spectrum\_Clover\_Hadron2ptFunction.\{yaml, cpp\}} で識別されるテストコードである．
+
+\bigskip
+\noindent
+\textbf{連結部分の計算}
+\quad
+Bridge++ では一方の点を固定した Feynman 伝播関数 $S_{n, 0}; \, ^\forall n$ を計算できるようになっている．
+よって，連結部分
+\begin{align}
+  \Tr \qty{\gamma_5\gamma_0 S_{m,0} \, \gamma_0\gamma_5 S_{m,0}^\dagger}
+\end{align}
+の計算は単なる行列の積とそのトレースの計算に帰着される．
+このためには Feynman 伝播関数 $S_{n = (n_x, 0, 0, 0),0}$ を計算して，行列の積の $\Tr$ を計算するのみである．
+この計算には Bridge++ にデフォルトで実装されている \textit{contract\_at\_x} という関数を用いたが，この計算は，若干テクニカルであるので次の注意をしておく．
+\textit{contract\_at\_x} は $y, z, t$ 方向の和を取る仕様になっているが，$S_{n=(n_x, 0, 0, 0), 0}$ の値を格納するデータ構造の $y \ne 0, \, z \ne 0, \, t \ne 0$ の部分に $0$ を格納しておくことで $y, z, t$ 方向の和を取る効果が効かないようにしている．
+
+\bigskip
+\noindent
+\textbf{非連結部分の計算}
+\quad
+すでに示した通り，Bridge++ は $S_{n, 0}; \, ^\forall n$ を計算するようになっている．
+つまり，全点間 Feynman 伝播関数（all-to-all propagetor）を直接計算することはできない．
+そのため，非連結部分
+\begin{align}
+  \Tr \qty{\gamma_0 S_{n, n}} \Tr \qty{\gamma_0 S_{0, 0}}
+\end{align}
+の構成要素である $S_{n, n}; \, ^\forall n$ を計算するには若干の工夫が必要である．
+
+この計算を実行するための出発点となるのは
+\begin{align}
+  S_{0,0}(U_{\mu, n+k}) = S_{k,k}(U_{\mu, n})
+\end{align}
+次の関係式である．
+ここで，$S_{m,n}(U)$ はゲージ配位 $U$ の下での Feynman 伝播関数を意味する．
+この式が意味するのはゲージ配位 $U_{\mu, n}$ の下での Feynman 伝播関数 $S_{k, k}$ を計算するには，$k$ だけシフトしたゲージ配位 $U_{\mu, n+k}$ を作って，そのゲージ配位の下での原点での Feynman 伝播関数 $S_{0, 0}$ を計算すればよいということである．
+幸い，Bridge++ には場をシフトするためのクラス \textit{ShiftField\_lex} がデフォルトで実装されているので，それを用いてゲージ配位のシフトを行った．
+
+この方法によって，$S_{n, n}$ に相当するものを計算することができれば，あとは連結部分の計算と同様に行列の積の $\Tr$ を計算するのみである．
+ここでもまた，\textit{contract\_at\_x} という関数を用いているので，先述の $y, z, t$ 方向の和を取る効果が効かないようにすることに注意した．
+
+\newpage
+\section{結果・考察}
+
+\subsection{結果}
+まず，Bridge++ で計算される量は無次元化されているので，物理的なスケールにする必要がある．
+本修士論文のごく最初に記したように，有限温度の場の理論における温度は，分配関数の経路積分形式における作用の時間方向の積分範囲に対応するのであった．
+つまり，格子 QCD においては $T = 1/\qty(aN_\mathrm{t})$ の関係がある．
+ここでは Bridge++ による計算で得られた無次元量を $(T_\mathrm{pc})^{\alpha}$ に比例するスケールに変換することにする．
+ただし，指数 $\alpha$ は物理量の次元による有理数である．
+物理的な次元に変換するためには
+\begin{align}
+  a = \frac{T_\mathrm{pc}}{N_\mathrm{t}T} \cdot \qty(T_\mathrm{pc})^{-1} = \frac{T_\mathrm{pc}}{N_\mathrm{t}T} \quad \qty[\qty(T_\mathrm{pc})^{-1}]
+\end{align}
+の関係式を用いる．
+
+格子サイトのインデックス $n_x$ と相関関数 $\ev{{\rho}_{n_x}{\rho}_0}$ のそれぞれを $\qty(T_\mathrm{pc})^{-1}$ のスケールに変換すると
+\begin{align}
+  x_n = a n_x = \frac{T_\mathrm{pc}}{N_\mathrm{t}T} n_x \quad \qty[\qty(T_\mathrm{pc})^{-1}], \quad \ev{{\rho}(x_n){\rho}(0)} = a^{-6}\ev{{\rho}_{n_x}{\rho}_0} = \qty(\frac{T_\mathrm{pc}}{N_\mathrm{t}T})^{-6} \ev{{\rho}_{n_x}{\rho}_0} \quad \qty[\qty(T_\mathrm{pc})^{6}]
+\end{align}
+となる．
+
+この物理的な次元を持つ量に変換するのに加えて，ホッピングパラメーターによる規格化の効果も考えなければならない．
+%% TODO: ホッピングパラメーターによる規格化
+
+各ゲージ配位 $U_i; \, i = 0, \cdots, N_\mathrm{conf}$ の下で計算された相関関数に対して，物理的なスケール変換と規格化の変換を施した連結部分、非連結部分をそれぞれ
+\begin{align}
+  C_i(x_n), \quad D_i(x_n)
+\end{align}
+と表すことにする。
+またそれらの平均値をそれぞれ順に
+\begin{align}
+  \overline{C(x_n)} = \sum_{i = 0}^{N_\mathrm{conf}} C_i(x_n), \quad \overline{D(x_n)} = \sum_{i = 0}^{N_\mathrm{conf}} D_i(x_n)
+\end{align}
+と計算した．
+格子 QCD の理論に関する説明の節で述べた理由からこれが物理的な期待値である．
+
+また，有限のサンプル数による統計誤差の効果を評価するため，次で定義される標準誤差 $\sigma(x_n)$ を計算した．
+\begin{gather}
+  \sigma(x_n) = \sqrt{\frac{1}{N_\mathrm{conf}\qty(N_\mathrm{conf} - 1)} \sum_{i = 0}^{N_\mathrm{conf}} \Big\{X_i(x_n) - \overline{X(x_n)}\Big\}^2}; \notag \\
+  X_i(x_n) = C_i(x_n), \, D_i(x_n), \quad \overline{X(x_n)} = \overline{C(x_n)}, \, \overline{D(x_n)}
+\end{gather}
+
+\subsubsection{連結部分}
+連結部分の計算結果として得られたデータを図 \ref{fig:connected} と図 \ref{fig:connected-log} に記す．
+図 \ref{fig:connected} は計算したデータプロットしたもである．
+エラーバーとしては計算した標準誤差 $\sigma_{n_x}$ を採用した．
+つまり，プロットされているのは
+\begin{align}
+  \overline{C_{n_x}} \pm \sigma_{n_x}
+\end{align}
+である．
+指数関数的とでもいうべき減衰が見受けられる．
+そこで，計算結果を自然対数を取ったものもプロットした．
+それが，図 \ref{fig:connected-log} である．
+エラーバーは誤差伝播則にしたがって次のように計算した．
+
+\subsubsection{非連結部分}
+非連結部分の計算結果として得られたデータを図 \ref{fig:disconnected} から \ref{fig:disconnected-c} に記す．
+図 \ref{fig:disconnected} はすべての温度での結果を重ねて表示したものである．
+図 \ref{fig:disconnected-a} から \ref{fig:disconnected-c} では，詳細なふるまいを見るために $n_x = 0$ の点を外して，それぞれの温度で表示した．
+
+\newpage
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{connected.png}
+  \caption{密度相関関数の連結部分．}
+  \label{fig:connected}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{connected-log.png}
+  \caption{密度相関関数の連結部分．相関関数は自然対数を取った値をプロットしている．}
+  \label{fig:connected-log}
+\end{figure}
+
+\newpage
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{disconnected.png}
+  \caption{密度相関関数の非連結部分．}
+  \label{fig:disconnected}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{disconnected-a.png}
+  \caption{密度相関関数の非連結部分．$T = 0.76\, T_\mathrm{pc}$．}
+  \label{fig:disconnected-a}
+\end{figure}
+\newpage
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{disconnected-b.png}
+  \caption{密度相関関数の非連結部分．$T = 1.20\, T_\mathrm{pc}$．}
+  \label{fig:disconnected-b}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{disconnected-c.png}
+  \caption{密度相関関数の非連結部分．$T = 1.69\, T_\mathrm{pc}$．}
+  \label{fig:disconnected-c}
+\end{figure}
+
+
+
+\subsection{解析}
+\subsubsection{連結部分・非連結部分の比較}
+連結部分と非連結部分の計算結果として得られたものを温度ごとに比較すると，おおまかに近距離の相関では連結部分が支配的であり，長距離の相関では非連結部分が支配的になることがわかる．
+$T = 0.76 \, T_\mathrm{pc}$ では $x > 2$ の領域で連結部分の大きさは $e^{-3} \sim 0.05$ のオーダーより小さくなっている．
+一方で，非連結部分は $e^0 = 1$ のオーダーの値を取るものがある．
+つまり，$T = 0.76 \, T_\mathrm{pc}$ では $x > 2$ の領域では連結部分の効果が非連結部分の 5 \% 以下になるという意味で非連結部分が支配的になる．
+同様に，$T = 1.20 T\mathrm{pc}$ では $x > 1.2$，$T = 1.69 T_\mathrm{pc}$ では $x > 1.5$ 程度である．
+
+クォーク数密度の空間相関関数は「近距離で連結部分が支配的になり，長距離では非連結部分が支配的になる」というのは本研究の一つの結論である．
+
+\subsubsection{連結部分に対するフィッティング}
+つづいて，連結部分のみに着目する．
+すでに示した結果をみると連結部分には指数関数的な減衰が見受けられる．
+理想的には近距離と長距離で別々にフィッティングを行うべきであるが，$x$ 方向のみの相関を調べた影響もあってサンプル点が非常にスパースであるので，ここでは長距離の相関のみに着目してそのスクリーニング質量 $m_\mathrm{scr}$ を算出することにする．
+
+計算された各ゲージ配位毎のデータから異なる距離間の共分散行列 $\Sigma$ を算出し，指数関数型のフィット曲線 $y = Ae^{-m_\mathrm{scr} x}$ を仮定した $\chi^2$ フィットを行った．
+つまり，$\chi^2$ 値
+\begin{align}
+  \chi^2 = \sum_{i = 0}^{N_\mathrm{conf}}\sum_{j = 0}^{N_\mathrm{conf}} \qty(y_i - Ae^{-m_\mathrm{scr}x_i}) \qty(\Sigma^{-1})_{ij} \qty(y_j - Ae^{-m_\mathrm{scr}x_j})
+\end{align}
+を最小化するようにフィット曲線 $y = Ae^{-m_\mathrm{scr}x}$ のパラメーターを決定した．
+フィッティングの開始距離 $x_\mathrm{min}$，つまり，どこからを長距離とするかについては $x_\mathrm{min} \sim 1$ から始めて，だんだんと大きくしていき，フィッティングの結果として得られる $m_\mathrm{scr}$ がすべての温度で $x_\mathrm{min}$ を大きくしても安定する最小の値として $x_\mathrm{min} \sim 2.0$ を採用した．
+得られた結果を表 \ref{tab:fit-connected} に記す．
+また，フィット曲線を図 \ref{fig:connected-fit} に示す．
+ここでも，相関関数の自然対数を取ったものを描画している．
+\begin{table}[H]
+  \caption{$\chi^2$ フィットの結果}
+  \label{tab:fit-connected}
+  \centering
+  \begin{tabular}{ccccccccc}
+    \hline\hline
+    $T$                & $A$ & $m_\mathrm{scr}$ & $\chi^2$ & dof & $\chi^2/\mathrm{dof}$ & \\
+    \hline
+    $0.76 \, T_\mathrm{pc}$ & $2.13 \times 10^3 \pm 2.31\times 10^2$ & $5.98 \pm 4.65 \times 10^{-2}$ & $1.90 \times 10^1$ & 16 & 1.19 \\
+    $1.20 \, T_\mathrm{pc}$ & $2.03 \times 10^3 \pm 2.82 \times 10^2$ & $8.29 \pm 6.34 \times 10^{-2}$ & $1.79 \times 10^1$ & 13 & $1.37$ & \\
+    $1.69 \, T_\mathrm{pc}$ & $5.51 \times 10^3 \pm 7.60 \times 10^2$ & $11.2 \pm 6.19 \times 10^{-2}$ & $2.65 \times 10^1$ & 9 &  2.94 & \\
+    \hline
+    \hline
+  \end{tabular}
+\end{table}
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{connected-fit.png}
+  \caption{密度相関関数の連結部分．相関関数は自然対数を取った値をプロットしている。フィッティング関数も示す．}
+  \label{fig:connected-fit}
+\end{figure}
+
+得られた結果より，連結部分に着目する限りはスクリーニング質量は高温になるにつれて大きくなるといえる．
+言い換えれば，連結部分に着目する限りでは，高温になるにつれて相関長は短くなる．
+
+\subsubsection{非連結部分に対する統計的解析}
+つづいて、非連結部分に対する統計的な解析を試みる。
+非連結部分に対して得られた結果をみると、0 をまたいで符号変化があるようにも見える。
+そこで、この符号変化の統計的有意性を $\chi^2$ 検定を用いて評価した。
+
+また、このような 0 周りでの符号変化が純粋に統計的な効果であるのか、もしくは、物理的な効果として生じているのであるかを評価するため、各距離間の相関係数の調査も行った。
+
+\bigskip
+\noindent
+\textbf{符号変化なし仮説の統計的検定}
+\quad
+既出の密度相関関数の非連結部分を描画したグラフをみると，一見，0 周りで揺らいでいるようにも思われる．
+そこで，帰無仮説「密度相関関数の真値は 0 である」を設定し $\chi^2$ 検定を行った．
+$\chi^2$ 検定の詳細は文献 \cite{Kubokawa2017} などを参照されたい．
+
+統計検定量 $W$ として次を用いる．
+\begin{align}
+  W = N_\mathrm{conf} \sum_{x,y}\overline{c_x} \, \qty(\Sigma_{xy})^{-1}\overline{c_y}.
+\end{align}
+ただし，$\overline{c_x}$ は密度相関関数の非連結部分の各ゲージ配位での計算結果のアンサンブル平均の位置 $x$ における値，$\Sigma_{xy}$ は分散行列で
+\begin{align}
+  \Sigma_{xy} = \frac{1}{N_\mathrm{conf}-1} \sum_{i = 1}^{N_\mathrm{conf}} \qty(c^{(i)}_x - \overline{c_x}) \qty(c^{(i)}_y - \overline{c_y})
+\end{align}
+である．
+この分散行列は有限個のゲージ配位による計算結果から推定される分散行列であって真の分散行列ではないことに注意する．
+ここで帰無仮説が正しいという仮定の下でこの統計検定量 $W$ は $\chi^2$ 分布
+\begin{align}
+  f_k(x) = \Big\{2^{k/2}\varGamma(k/2)\Big\}^{-1} x^{k/2-1} e^{-x/2}; \quad x > 0
+\end{align}
+からサンプルされる確率変数である．
+
+実際にこの統計検定量 $W$ を計算し，$W$ 以上の値が $\chi^2$ 分布からサンプルされる確率 $p$ を評価する．
+\begin{align}
+  p = \int_W^{\infty} \dd x\, f_k(x).
+\end{align}
+この確率が決められた値より小さいと帰無仮説は棄却されるというわけである．
+
+いま，この解析をすべての温度で行った．
+その結果を示したのが，図 \ref{tab:chi-square} である．
+\begin{table}[H]
+  \caption{$\chi^2$ 検定の結果}
+  \label{tab:chi-square}
+  \centering
+  \begin{tabular}{ccccccc}
+    \hline\hline
+    温度 $T$                & サンプル数 $N_\mathrm{conf}$ & 統計検定量 $W$ & 確率 $p$ & \\
+    \hline
+    $0.76 \, T_\mathrm{pc}$ & 1670    & $5.6184 \times 10^{1}$ & $3.9411 \times 10^{-1}$ \\
+    $1.20 \, T_\mathrm{pc}$ & 1786    & $4.6910 \times 10^{1}$ & $1.2256 \times 10^{-1}$ \\
+    $1.69 \, T_\mathrm{pc}$ & 1590    & $4.9260 \times 10^{1}$ & $3.0662 \times 10^{-1}$ \\
+    \hline
+    \hline
+  \end{tabular}
+\end{table}
+これによれば，得られたデータから計算される $W$ が $\chi^2$ 分布からサンプルされる確率はすべての温度で十分に高く，帰無仮説は 5 \% 水準で棄却されないといえる．
+つまり，この検定の限りでは密度相関関数の非連結部分は長距離で 0 であることと矛盾しない．
+
+\bigskip
+\noindent
+\textbf{統計的揺らぎ構造の調査}
+\quad
+つづいて，密度相関関数の非連結部分に現れる集団的な構造が統計的な揺らぎである可能性を調査する．
+共分散を調べることによって，密度相関関数の非連結部分のアンサンブル平均からの揺らぎをみる．
+
+まず最初に、アンサンブル平均の揺らぎが有限のデータから計算される相関関数にいかなる影響を与えるかを整理し，密度相関関数の共分散，より正確には，相関係数を調べることの意義を整理する．
+
+いま，位置 $x_n$ における一般に真の密度相関関数の非連結部分を $\ev{D(x_n)}$ で表す。また、これまで通り、数値シミュレーションによる有限のデータから計算される密度相関関数の非連結部分を $\overline{D(x_n)}$ 、各ゲージ配位ごとに計算した密度相関関数を $D_i(x)$ で表す。
+すでに示した密度相関関数の非連結部分のグラフが示しているのは
+\begin{align}
+  \overline{D(x_n)} = \frac{1}{N_\mathrm{conf}} \sum_{i = 1}^{N_\mathrm{conf}} C_i(x_n)
+\end{align}
+である．
+これを真の密度相関関数からの揺らぎ $\delta D_i(x)$ を明示的に記す形で書き換えると
+\begin{align}
+  \overline{D(x_n)} &= \frac{1}{N_\mathrm{conf}} \sum_{i = 1}^{N_\mathrm{conf}} \Big\{\ev{D(x_n)} + \delta D_i(x_n)\Big\} \notag\\
+  &= \ev{D(x_n)} + \overline{\delta D(x_n)}; \quad \overline{\delta D(x_n)} = \frac{1}{N_\mathrm{conf}}\sum_{i = 1}^{N_\mathrm{conf}} \delta D(x_n)
+\end{align}
+である．
+つまり，密度相関関数の真値 $\ev{D(x)}$ に集団的な構造がなくとも，平均値からの揺らぎ
+\begin{align}
+  \overline{\delta D(x_n)} = \frac{1}{N_\mathrm{conf}} \sum_{i = 1}^{N_\mathrm{conf}}\delta D_i(x_n)
+\end{align}
+に集団的な構造があれば，我々が見ることができる $\overline{D(x)}$ にはその影響が寄与する．
+そこで，$\overline{\delta D_i(x)}$ だけを抽出して見る必要がある．
+しかし，真値 $\ev{D(x_n)}$ を知ることはできないので代わりに、ゲージ配位毎に次の量
+\begin{align}
+  \widetilde{\delta D_i(x_n)} = D_i(x_n) - \overline{D(x_n)}
+\end{align}
+を導入する．
+この量は定義から
+\begin{align}
+  \frac{1}{N_\mathrm{conf}}\sum_{i = 1}^{N_\mathrm{conf}} \widetilde{\delta D_i(x_n)}
+  = \frac{1}{N_\mathrm{conf}} \sum_{i = 0}^{N_\mathrm{conf}} \qty{D_i(x_n) - \overline{D(x_n)}} = 0
+\end{align}
+であるから，ここから直接に揺らぎの構造を抽出することはできない．
+そこで，次で定められる共分散行列
+\begin{align}
+  \Sigma_{m,n} = \frac{1}{N_\mathrm{conf}}\sum_{i = 0}^{N_\mathrm{conf}} \qty{D_i(x_m) - \overline{D(x_m)}} \qty{D_i(x_n) - \overline{D(x_n}}
+\end{align}
+に着目し，平均値からの揺らぎが空間的にどのように連動しているかを見る。
+特にいまは、これを規格化した相関係数 $\rho_{m,n}$ に着目しよう。
+\begin{align}
+  \rho_{m,n} = \frac{\Sigma_{m,n}}{\sqrt{\Sigma_{m,m}\Sigma_{n,n}}}.
+\end{align}
+これをヒートマップに示したのが、図 \ref{fig:heatmap-a}, \ref{fig:heatmap-b}, \ref{fig:heatmap-c} である。
+
+ヒートマップ上で $y = x$ に対応する部分は $1$ に対応する色が表示されている。
+これは同一点の相関係数が $1$ になるのは定義どおりである。
+
+一方、隣接する点どうしの相関係数に対応する部分、つまり、格子間隔を $a$ として $y = x \pm a$ に対応する部分の相関も比較的強い。
+これは、本研究の数値シミュレーションに採用した作用 $S$ がプラケットによるゲージ場の作用、また、クローバー項を含む格子フェルミオン作用であることによって説明できる可能性がある。
+というのも、隣接する点は、ゲージ場の作用においてプラケットのリンクを共有し、格子フェルミオン作用のクローバー項において複数のプラケットを共有するため、このような連動性はきわめて自然である。
+
+ほかの部分は定性的にはほとんどランダムである。
+
+\newpage
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.70\linewidth]{heatmap-a.png}
+  \caption{密度相関関数の非連結部分の位置 $x, y$ 間の相関係数。$T = 0.76\, T_\mathrm{pc}$。}
+  \label{fig:heatmap-a}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.70\linewidth]{heatmap-b.png}
+  \caption{密度相関関数の非連結部分の位置 $x, y$ 間の相関係数。$T = 1.20\, T_\mathrm{pc}$。}
+  \label{fig:heatmap-b}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.70\linewidth]{heatmap-c.png}
+  \caption{密度相関関数の非連結部分の位置 $x, y$ 間の相関係数。$T = 1.69\, T_\mathrm{pc}$。}
+  \label{fig:heatmap-c}
+\end{figure}
+
+\subsection{今後の展望}
+
+
+
+\newpage
+
+\addcontentsline{toc}{section}{謝辞}
+\noindent
+\textbf{謝辞}
+\newpage
+
+
+\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{99}
+\bibitem{Thoma2005}
+M.~H.~Thoma,
+``Structure functions and pair correlations of the quark-gluon plasma,''
+Phys. Rev. D \textbf{72} (2005), 094030
+
+\bibitem{Hansen2013}
+J. P. Hansen and I.~R. McDonald,
+``Theory of Simple Liquids: with Applications to Soft Matter, 4th~ed.''
+Academic Press, 2013.
+
+\bibitem{Gattringer2010}
+C.~Gattringer and C.~B.~Lang,
+``Quantum chromodynamics on the lattice,''
+Lect. Notes Phys. \textbf{788} (2010), 1-343
+Springer, 2010.
+
+\bibitem{Ejiri2009}
+S.~Ejiri \textit{et al.} [WHOT-QCD],
+``Equation of State and Heavy-Quark Free Energy at Finite Temperature and Density in Two Flavor Lattice QCD with Wilson Quark Action,''
+Phys. Rev. D \textbf{82}, 014508 (2010)
+
+\bibitem{Aoki2005}
+青木慎也，「格子上の場の理論」（シュプリンガー現代理論物理学シリーズ 3），丸善出版，2005 年．
+
+\bibitem{Kashiwa2025}
+柏浩司，大野浩史，富谷昭夫，「格子上の場の理論入門」，森北出版，2025 年．
+
+\bibitem{Sakamoto2020}
+坂本眞人，「場の量子論（II） ―ファインマン・グラフとくりこみを中心にして―」（量子力学選書），裳華房，2020 年．
+
+\bibitem{Hayakawa2007}
+早川尚男，「非平衡統計力学」，
+臨時別冊・数理科学 SGC ライブラリ 54，
+サイエンス社，2007 年
+
+\bibitem{Hayakawa2025}
+早川尚男，高田智史，
+「非線形レオロジー ―粉体の非平衡統計物理―」
+（基本法則から読み解く物理学最前線 33），共立出版，2025 年．
+
+\bibitem{Kubokawa2017}
+久保川達也，「現代数理統計学の基礎」，共立出版，2017 年．
+\end{thebibliography}
+\end{document}
