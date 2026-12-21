@@ -69,13 +69,27 @@
 \pagestyle{empty}
 \newpage
 
-%% \vbox{}
-%% \vfill
-%% \centerline{\Large \textbf{概要}}
-%% \vbox{}
-%% \vfill
+\vbox{}
+\vfill
+\centerline{\large \textbf{概要}}
+\bigskip
 
-%% \newpage
+量子色力学（quantum chromodynamics；QCD） はクォークとグルーオンを基本自由度として持つ。
+クォークとグルーオンの多体系の統計力学、つまり、有限温度 QCD は盛んに研究されてきた。
+これまでに、有限温度 QCD は低温でハドロン相と高温でクォーク・グルーオン・プラズマ（quark-gluon plasma；QGP）相のという二つの相をとるということがわかっている。
+また、QGP そのものの物性を調べる試みもなされており、これまでに行われた実験と相対論的流体力学に基づく理論計算から、QGP は粘性を持たない完全流体としてふるまうことが示唆されている。
+
+本研究では QGP がいかなる性質を持つのかを解き明かすべく、クォーク数密度の空間相関を格子 QCD 数値シミュレーションによって計算した。
+というのも、古典的な液体論からの類推から、QGP の物性が空間相関に特徴的な挙動を示す可能性が示唆されているためである。
+クォーク数密度は Wick 縮約によって連結部分と非連結部分に分解されるが、ここでは特に非連結部分から特徴的な振る舞いが観察される可能性を重点的に調査した。
+
+\vbox{}
+\vfill
+
+
+
+\newpage
+
 \tableofcontents
 
 \newpage
@@ -148,7 +162,6 @@ SU(3) ゲージ理論であることから $\psi_f$ はフレーバーごとの 
 本研究でもコンピューター上での格子 QCD シミュレーションによってクォーク数密度の空間相関を調べた．
 格子 QCD シミュレーションは第一原理的に QCD の計算を行えるので非常に重要である．
 
-%% \subsubsection{ハドロン共鳴ガス模型}
 \subsubsection{QGP の完全流体描像}
 本研究では QCD 物質の中でも特に，QGP に焦点を当てる．
 米国 Brookhaven 国立研究所の RHIC（relativistic heavy ion collider）にて行われた STAR 実験と相対論的流体力学に基づく強い楕円フローの計算の比較によって QGP はほとんど眼前流体のようにふるまうと考えられている．
@@ -159,16 +172,7 @@ SU(3) ゲージ理論であることから $\psi_f$ はフレーバーごとの 
 
 
 \subsection{密度空間相関の観点}
-先述の通り，本研究で調べたのはクォーク数密度の空間相関である．
-クォーク数密度は
-\begin{align}
-  \rho(x) = \sum_{f = 1}^{N_\mathrm{f}} \overline{\psi_f}(x) \gamma_0 \psi_f(x)
-\end{align}
-で定められ，その空間相関は
-\begin{align}
-  \Big<\rho(x)\rho(y)\Big>
-\end{align}
-である．
+先述の通り，本研究で調べたのはクォーク数密度 $\rho(x)$ の空間相関 $\ev{\rho(x)\rho(y)}$ である．
 先述の通り，QGP は完全流体に近いふるまいをすることが示唆されているが，その詳しい性質を調べる一つの方法としてクォーク数密度の空間相関を調べることが M. Thoma による論文 \cite{Thoma2005} などで提唱されている．
 
 \subsubsection{液体論の方法}
@@ -350,12 +354,17 @@ c(r) = -\frac{(1+2\eta)^2}{(1-\eta)^4}
 古典液体論からの類推に従えば，擬臨界温度付近の QGP の物性は密度の空間相関関数 $g(r)$ に何らかの特徴を示すはずである．
 例えば，臨界温度付近において QGP が液体的な性質を示すのであれば，前節でみたように振動的な成分をもつ可能性がある．
 
-すでにみたがクォーク数密度の空間相関について改めて整理しておく．
+クォーク数密度の空間相関について整理しておく。
 クォーク数密度は
 \begin{align}
-  \rho(x) = \sum_{f = 1}^{N_\mathrm{f}} \overline{\psi_f}(x) \gamma_0 \psi_f
+  \rho(x) = \sum_{f = 1}^{N_\mathrm{f}} \overline{\psi^{(f)}}(x) \gamma_0 \psi^{(f)}(x)
 \end{align}
 で定義される．
+本研究で調べるのは、これの空間相関
+\begin{align}
+  \ev{\rho(x)\rho(y)} = \ev{\sum_{f = 1}^{N_\mathrm{f}} \overline{\psi^{(f)}}(x) \gamma_0 \psi^{(f)}(x)\sum_{f' = 1}^{N_\mathrm{f}} \overline{\psi^{(f')}}(y) \gamma_0 \psi^{(f')}(y)}
+\end{align}
+である。
 
 \newpage
 \section{格子 QCD の理論}
@@ -1236,49 +1245,44 @@ $\chi^2$ 検定の詳細は文献 \cite{Kubokawa2017} などを参照された�
 
 数式で記述すれば、帰無仮説 $H_0$ は
 \begin{align}
-  \overline{C(x_n)} = 0, \quad ^\forall x_n \gg 0
+  \overline{D(x_n)} = 0, \quad ^\forall x_n \gg 0
 \end{align}
 である。
-統計検定量 $W$ は
+統計検定量 $\chi^2$ は
 \begin{align}
-  W = N_\mathrm{conf} \sum_{n,m} \qty{C_i(x_m) - \overline{C}(x_m)} \Sigma_{m,n} \qty{C_i(x_m) - \overline{C}(x_m)}
+  \chi^2 = N_\mathrm{conf} \sum_{n,m} \overline{D(x_m)} \Sigma_{m,n} \overline{D(x_n)}
 \end{align}
+である。
+ただし、これまでと同様に $\Sigma_{m,n}$ は共分散行列で
+\begin{align}
+  \Sigma_{m,n} = \frac{1}{N_\mathrm{conf}-1} \sum_{i = 0}^{N_\mathrm{conf}} \qty{D_i(x_m) - \overline{D(x_m)}} \qty{D_i(x_n) - \overline{D(x_n)}}
+\end{align}
+である。
 
-ただし，$\overline{c_x}$ は密度相関関数の非連結部分の各ゲージ配位での計算結果のアンサンブル平均の位置 $x$ における値，$\Sigma_{xy}$ は分散行列で
-\begin{align}
-  \Sigma_{xy} = \frac{1}{N_\mathrm{conf}-1} \sum_{i = 1}^{N_\mathrm{conf}} \qty(c^{(i)}_x - \overline{c_x}) \qty(c^{(i)}_y - \overline{c_y})
-\end{align}
-である．
-この分散行列は有限個のゲージ配位による計算結果から推定される分散行列であって真の分散行列ではないことに注意する．
-ここで帰無仮説が正しいという仮定の下でこの統計検定量 $W$ は $\chi^2$ 分布
-\begin{align}
-  f_k(x) = \Big\{2^{k/2}\varGamma(k/2)\Big\}^{-1} x^{k/2-1} e^{-x/2}; \quad x > 0
-\end{align}
-からサンプルされる確率変数である．
+このように計算される量は帰無仮説 $H_0$ が成立する下では $\chi^2$ 分布に従う。
+得られたデータから $\chi^2$ 値を計算し、その値が $\chi^2$ 分布からサンプルうる確立を計算する。
+その確率が非常に低い場合、帰無仮説 $H_0$ は棄却されるという寸法である。
+ここでは、一般的な有意水準 5 \% にしたがって、確率が 5 \% 以下になるかどうかを調べる。
 
-実際にこの統計検定量 $W$ を計算し，$W$ 以上の値が $\chi^2$ 分布からサンプルされる確率 $p$ を評価する．
-\begin{align}
-  p = \int_W^{\infty} \dd x\, f_k(x).
-\end{align}
-この確率が決められた値より小さいと帰無仮説は棄却されるというわけである．
-
-いま，この解析をすべての温度で行った．
-その結果を示したのが，図 \ref{tab:chi-square} である．
+いま、サンプル数を変化させて、この検定を行った結果を図 \ref{tab:chi-square-0}, \ref{tab:chi-square-1} に示す。
+\newpage
 \begin{table}[H]
-  \caption{$\chi^2$ 検定の結果}
+  \caption{$\chi^2$ 検定の結果 $N_\mathrm{conf} = 1000$}
   \label{tab:chi-square}
   \centering
   \begin{tabular}{ccccccc}
     \hline\hline
     温度 $T$                & サンプル数 $N_\mathrm{conf}$ & 統計検定量 $W$ & 確率 $p$ & \\
     \hline
-    $0.76 \, T_\mathrm{pc}$ & 1670    & $5.6184 \times 10^{1}$ & $3.9411 \times 10^{-1}$ \\
-    $1.20 \, T_\mathrm{pc}$ & 1786    & $4.6910 \times 10^{1}$ & $1.2256 \times 10^{-1}$ \\
-    $1.69 \, T_\mathrm{pc}$ & 1590    & $4.9260 \times 10^{1}$ & $3.0662 \times 10^{-1}$ \\
+    $0.76 \, T_\mathrm{pc}$ & 3691    & $2.3067 \times 10^{1}$ & $3.4039 \times 10^{-1}$ \\
+    $1.20 \, T_\mathrm{pc}$ & 3807    & $1.8617 \times 10^{1}$ & $6.0964 \times 10^{-1}$ \\
+    $1.69 \, T_\mathrm{pc}$ & 3619    & $1.7029 \times 10^{1}$ & $7.0933 \times 10^{-1}$ \\
     \hline
     \hline
   \end{tabular}
 \end{table}
+\newpage
+
 これによれば，得られたデータから計算される $W$ が $\chi^2$ 分布からサンプルされる確率はすべての温度で十分に高く，帰無仮説は 5 \% 水準で棄却されないといえる．
 つまり，この検定の限りでは密度相関関数の非連結部分は長距離で 0 であることと矛盾しない．
 

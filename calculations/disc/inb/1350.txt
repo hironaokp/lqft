@@ -1,0 +1,5641 @@
+Bridge++ 2.1.3
+
+Timer: timestamp: 2026/12/20 01:50:00 +0900
+input filename : main.yaml
+
+file = main.yaml
+Main: input parameters
+  lattice_size     = [48, 16, 16, 4]
+  grid_size        = [1, 1, 1, 1]
+  number of thread = 76
+  number of color  = 3
+  logfile          = stdout
+  vlevel           = General
+
+Lattice parameters:
+  Lx = 48,  Ly = 16,  Lz = 16,  Lt = 4,
+  Nx = 48,  Ny = 16,  Nz = 16,  Nt = 4,
+  NPEx = 1,  NPEy  = 1,  NPEz  = 1,  NPEt  = 1,
+  Lvol = 49152,  Nvol = 49152,  NPE = 1,
+  Ndim = 4
+  Nc   = 3
+  Nd   = 4
+
+ThreadManager: initialization
+  Number of threads = 76
+run test "Correlator.Disc"
+file = test_Correlator_Disc.yaml
+  gconf_status = Continue
+  gconf_read   = Text
+  readfile     = ./conf.txt
+  shift_origin[0] = 0
+  shift_origin[1] = 0
+  shift_origin[2] = 0
+  shift_origin[3] = 0
+  rand_type    = Mseries
+  seed         = 1234567
+  vlevel       = General
+  gfix_type    = None
+  proj_type    = Stout_SU3
+  smear_type   = APE
+  gmset_type  = Dirac
+  Quark_1:
+    solver_type = BiCGStab_Cmplx
+    source_type = Local
+    source_position[0] = 0
+    source_position[1] = 0
+    source_position[2] = 0
+    source_position[3] = 0
+  Quark_2:
+    solver_type = BiCGStab_Cmplx
+    source_type = Local
+    source_position[0] = 0
+    source_position[1] = 0
+    source_position[2] = 0
+    source_position[3] = 0
+
+ Random number init: ndelay =   1234567
+Gamma matrix: dirac representation.
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Fopr_Clover: construction
+  Fopr_Clover: input parameters
+    gamma matrix type = Dirac
+    kappa =   0.13771600
+    cSW   =   1.52716500
+    boundary[0] =  1
+    boundary[1] =  1
+    boundary[2] =  1
+    boundary[3] = -1
+  Imp::Fopr_Wilson: construction
+    Gauge group implementation: SU(3)
+    Imp::Fopr_Wilson: input parameters
+      gamma-matrix type = Dirac
+      kappa  =   0.13771600
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+  Imp::Fopr_Wilson: construction finished.
+  Imp::Fopr_CloverTerm: construction
+    Imp::Fopr_CloverTerm: input parameters
+      gamma matrix type = Dirac
+      kappa =   0.13771600
+      cSW   =   1.52716500
+      boundary[0] =  1
+      boundary[1] =  1
+      boundary[2] =  1
+      boundary[3] = -1
+    Gamma matrix: dirac representation.
+  Imp::Fopr_CloverTerm: construction finished.
+Fopr_Clover: construction finished.
+Solver_BiCGStab_Cmplx: input parameters
+  Niter          = 100
+  Nrestart       = 40
+  Stop_cond      = 1.00e-28
+  use_init_guess = false
+  Omega_tolerance = 7.00e-01
+Source for spinor field - local:
+  source_position[0] = 0
+  source_position[1] = 0
+  source_position[2] = 0
+  source_position[3] = 0
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      343     7.7251e-15     5.9678e-29
+    1    0      349     9.5937e-15     9.2039e-29
+    2    0      339     8.3271e-15     6.9341e-29
+    0    1      351     8.7249e-15     7.6125e-29
+    1    1      349     7.2156e-15     5.2065e-29
+    2    1      351     9.2046e-15     8.4724e-29
+    0    2      357     8.8661e-15     7.8608e-29
+    1    2      355     5.8634e-15     3.4380e-29
+    2    2      357     8.2679e-15     6.8358e-29
+    0    3      351     7.9810e-15     6.3696e-29
+    1    3      351     7.4055e-15     5.4842e-29
+    2    3      351     7.3767e-15     5.4416e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      343     7.7251e-15     5.9678e-29
+    1    0      349     9.5937e-15     9.2039e-29
+    2    0      339     8.3271e-15     6.9341e-29
+    0    1      351     8.7249e-15     7.6125e-29
+    1    1      349     7.2156e-15     5.2065e-29
+    2    1      351     9.2046e-15     8.4724e-29
+    0    2      357     8.8661e-15     7.8608e-29
+    1    2      355     5.8634e-15     3.4380e-29
+    2    2      357     8.2679e-15     6.8358e-29
+    0    3      351     7.9810e-15     6.3696e-29
+    1    3      351     7.4055e-15     5.4842e-29
+    2    3      351     7.3767e-15     5.4416e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      345     8.0030e-15     6.4048e-29
+    1    0      347     8.4554e-15     7.1493e-29
+    2    0      375     6.7152e-15     4.5094e-29
+    0    1      357     8.4615e-15     7.1597e-29
+    1    1      355     9.0766e-15     8.2385e-29
+    2    1      355     7.3033e-15     5.3337e-29
+    0    2      337     7.4913e-15     5.6120e-29
+    1    2      369     5.0010e-15     2.5010e-29
+    2    2      353     3.7490e-15     1.4055e-29
+    0    3      353     8.6916e-15     7.5544e-29
+    1    3      339     9.6517e-15     9.3155e-29
+    2    3      351     9.6842e-15     9.3784e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      345     8.0030e-15     6.4048e-29
+    1    0      347     8.4554e-15     7.1493e-29
+    2    0      375     6.7152e-15     4.5094e-29
+    0    1      357     8.4615e-15     7.1597e-29
+    1    1      355     9.0766e-15     8.2385e-29
+    2    1      355     7.3033e-15     5.3337e-29
+    0    2      337     7.4913e-15     5.6120e-29
+    1    2      369     5.0010e-15     2.5010e-29
+    2    2      353     3.7490e-15     1.4055e-29
+    0    3      353     8.6916e-15     7.5544e-29
+    1    3      339     9.6517e-15     9.3155e-29
+    2    3      351     9.6842e-15     9.3784e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      375     7.9737e-15     6.3579e-29
+    1    0      355     9.9229e-15     9.8464e-29
+    2    0      345     8.3392e-15     6.9542e-29
+    0    1      351     6.9352e-15     4.8096e-29
+    1    1      347     7.3600e-15     5.4169e-29
+    2    1      361     7.1077e-15     5.0519e-29
+    0    2      349     9.5025e-15     9.0297e-29
+    1    2      355     6.5850e-15     4.3363e-29
+    2    2      357     9.1109e-15     8.3008e-29
+    0    3      369     4.0306e-15     1.6245e-29
+    1    3      345     9.2974e-15     8.6442e-29
+    2    3      367     8.8869e-15     7.8977e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      375     7.9737e-15     6.3579e-29
+    1    0      355     9.9229e-15     9.8464e-29
+    2    0      345     8.3392e-15     6.9542e-29
+    0    1      351     6.9352e-15     4.8096e-29
+    1    1      347     7.3600e-15     5.4169e-29
+    2    1      361     7.1077e-15     5.0519e-29
+    0    2      349     9.5025e-15     9.0297e-29
+    1    2      355     6.5850e-15     4.3363e-29
+    2    2      357     9.1109e-15     8.3008e-29
+    0    3      369     4.0306e-15     1.6245e-29
+    1    3      345     9.2974e-15     8.6442e-29
+    2    3      367     8.8869e-15     7.8977e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      353     8.6086e-15     7.4108e-29
+    1    0      363     8.8052e-15     7.7532e-29
+    2    0      347     9.9882e-15     9.9764e-29
+    0    1      351     9.9107e-15     9.8223e-29
+    1    1      347     7.6613e-15     5.8696e-29
+    2    1      355     5.9870e-15     3.5845e-29
+    0    2      355     7.4038e-15     5.4816e-29
+    1    2      353     9.4445e-15     8.9198e-29
+    2    2      353     5.9252e-15     3.5108e-29
+    0    3      361     9.1802e-15     8.4275e-29
+    1    3      363     9.7133e-15     9.4348e-29
+    2    3      357     4.0516e-15     1.6415e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      353     8.6086e-15     7.4108e-29
+    1    0      363     8.8052e-15     7.7532e-29
+    2    0      347     9.9882e-15     9.9764e-29
+    0    1      351     9.9107e-15     9.8223e-29
+    1    1      347     7.6613e-15     5.8696e-29
+    2    1      355     5.9870e-15     3.5845e-29
+    0    2      355     7.4038e-15     5.4816e-29
+    1    2      353     9.4445e-15     8.9198e-29
+    2    2      353     5.9252e-15     3.5108e-29
+    0    3      361     9.1802e-15     8.4275e-29
+    1    3      363     9.7133e-15     9.4348e-29
+    2    3      357     4.0516e-15     1.6415e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      355     9.0178e-15     8.1320e-29
+    1    0      345     8.5203e-15     7.2596e-29
+    2    0      351     4.6173e-15     2.1320e-29
+    0    1      345     9.1067e-15     8.2931e-29
+    1    1      339     7.7561e-15     6.0158e-29
+    2    1      339     8.0384e-15     6.4616e-29
+    0    2      343     7.9435e-15     6.3099e-29
+    1    2      347     9.0504e-15     8.1909e-29
+    2    2      353     5.7493e-15     3.3055e-29
+    0    3      341     7.5544e-15     5.7068e-29
+    1    3      341     7.5686e-15     5.7284e-29
+    2    3      347     9.4066e-15     8.8485e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      355     9.0178e-15     8.1320e-29
+    1    0      345     8.5203e-15     7.2596e-29
+    2    0      351     4.6173e-15     2.1320e-29
+    0    1      345     9.1067e-15     8.2931e-29
+    1    1      339     7.7561e-15     6.0158e-29
+    2    1      339     8.0384e-15     6.4616e-29
+    0    2      343     7.9435e-15     6.3099e-29
+    1    2      347     9.0504e-15     8.1909e-29
+    2    2      353     5.7493e-15     3.3055e-29
+    0    3      341     7.5544e-15     5.7068e-29
+    1    3      341     7.5686e-15     5.7284e-29
+    2    3      347     9.4066e-15     8.8485e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      345     7.9518e-15     6.3231e-29
+    1    0      335     8.1986e-15     6.7216e-29
+    2    0      343     7.6308e-15     5.8229e-29
+    0    1      345     8.8143e-15     7.7692e-29
+    1    1      343     9.6773e-15     9.3650e-29
+    2    1      345     8.9643e-15     8.0359e-29
+    0    2      341     8.3157e-15     6.9151e-29
+    1    2      337     9.6571e-15     9.3260e-29
+    2    2      339     9.6732e-15     9.3570e-29
+    0    3      341     5.2835e-15     2.7915e-29
+    1    3      377     8.1822e-15     6.6949e-29
+    2    3      351     6.5213e-15     4.2527e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      345     7.9518e-15     6.3231e-29
+    1    0      335     8.1986e-15     6.7216e-29
+    2    0      343     7.6308e-15     5.8229e-29
+    0    1      345     8.8143e-15     7.7692e-29
+    1    1      343     9.6773e-15     9.3650e-29
+    2    1      345     8.9643e-15     8.0359e-29
+    0    2      341     8.3157e-15     6.9151e-29
+    1    2      337     9.6571e-15     9.3260e-29
+    2    2      339     9.6732e-15     9.3570e-29
+    0    3      341     5.2835e-15     2.7915e-29
+    1    3      377     8.1822e-15     6.6949e-29
+    2    3      351     6.5213e-15     4.2527e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      337     9.1800e-15     8.4273e-29
+    1    0      343     7.2326e-15     5.2310e-29
+    2    0      345     4.6938e-15     2.2032e-29
+    0    1      355     5.0891e-15     2.5899e-29
+    1    1      349     6.8732e-15     4.7241e-29
+    2    1      345     8.3652e-15     6.9977e-29
+    0    2      341     6.4230e-15     4.1255e-29
+    1    2      343     4.1038e-15     1.6841e-29
+    2    2      335     9.3546e-15     8.7509e-29
+    0    3      343     9.6699e-15     9.3508e-29
+    1    3      333     6.2258e-15     3.8761e-29
+    2    3      339     5.1911e-15     2.6947e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      337     9.1800e-15     8.4273e-29
+    1    0      343     7.2326e-15     5.2310e-29
+    2    0      345     4.6938e-15     2.2032e-29
+    0    1      355     5.0891e-15     2.5899e-29
+    1    1      349     6.8732e-15     4.7241e-29
+    2    1      345     8.3652e-15     6.9977e-29
+    0    2      341     6.4230e-15     4.1255e-29
+    1    2      343     4.1038e-15     1.6841e-29
+    2    2      335     9.3546e-15     8.7509e-29
+    0    3      343     9.6699e-15     9.3508e-29
+    1    3      333     6.2258e-15     3.8761e-29
+    2    3      339     5.1911e-15     2.6947e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      331     8.6455e-15     7.4744e-29
+    1    0      349     9.9366e-15     9.8736e-29
+    2    0      343     8.0033e-15     6.4053e-29
+    0    1      341     8.9918e-15     8.0853e-29
+    1    1      351     3.2667e-15     1.0672e-29
+    2    1      345     8.6191e-15     7.4289e-29
+    0    2      341     7.9472e-15     6.3158e-29
+    1    2      347     8.0701e-15     6.5126e-29
+    2    2      343     9.8259e-15     9.6549e-29
+    0    3      343     5.6284e-15     3.1679e-29
+    1    3      347     7.8432e-15     6.1516e-29
+    2    3      349     8.0061e-15     6.4098e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      331     8.6455e-15     7.4744e-29
+    1    0      349     9.9366e-15     9.8736e-29
+    2    0      343     8.0033e-15     6.4053e-29
+    0    1      341     8.9918e-15     8.0853e-29
+    1    1      351     3.2667e-15     1.0672e-29
+    2    1      345     8.6191e-15     7.4289e-29
+    0    2      341     7.9472e-15     6.3158e-29
+    1    2      347     8.0701e-15     6.5126e-29
+    2    2      343     9.8259e-15     9.6549e-29
+    0    3      343     5.6284e-15     3.1679e-29
+    1    3      347     7.8432e-15     6.1516e-29
+    2    3      349     8.0061e-15     6.4098e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      361     8.4109e-15     7.0744e-29
+    1    0      341     6.7659e-15     4.5778e-29
+    2    0      357     6.8529e-15     4.6962e-29
+    0    1      381     8.1080e-15     6.5740e-29
+    1    1      351     9.6063e-15     9.2280e-29
+    2    1      349     7.1186e-15     5.0674e-29
+    0    2      339     8.5806e-15     7.3626e-29
+    1    2      359     8.1048e-15     6.5688e-29
+    2    2      341     9.5790e-15     9.1758e-29
+    0    3      357     8.2449e-15     6.7979e-29
+    1    3      339     9.4080e-15     8.8510e-29
+    2    3      365     9.1393e-15     8.3527e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      361     8.4109e-15     7.0744e-29
+    1    0      341     6.7659e-15     4.5778e-29
+    2    0      357     6.8529e-15     4.6962e-29
+    0    1      381     8.1080e-15     6.5740e-29
+    1    1      351     9.6063e-15     9.2280e-29
+    2    1      349     7.1186e-15     5.0674e-29
+    0    2      339     8.5806e-15     7.3626e-29
+    1    2      359     8.1048e-15     6.5688e-29
+    2    2      341     9.5790e-15     9.1758e-29
+    0    3      357     8.2449e-15     6.7979e-29
+    1    3      339     9.4080e-15     8.8510e-29
+    2    3      365     9.1393e-15     8.3527e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      357     9.5008e-15     9.0266e-29
+    1    0      353     8.0714e-15     6.5147e-29
+    2    0      355     6.8554e-15     4.6996e-29
+    0    1      349     9.7241e-15     9.4558e-29
+    1    1      351     6.3919e-15     4.0857e-29
+    2    1      347     8.5273e-15     7.2715e-29
+    0    2      345     9.0359e-15     8.1647e-29
+    1    2      357     8.2135e-15     6.7462e-29
+    2    2      353     8.8389e-15     7.8126e-29
+    0    3      349     8.8275e-15     7.7925e-29
+    1    3      353     5.5970e-15     3.1326e-29
+    2    3      341     9.2760e-15     8.6045e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      357     9.5008e-15     9.0266e-29
+    1    0      353     8.0714e-15     6.5147e-29
+    2    0      355     6.8554e-15     4.6996e-29
+    0    1      349     9.7241e-15     9.4558e-29
+    1    1      351     6.3919e-15     4.0857e-29
+    2    1      347     8.5273e-15     7.2715e-29
+    0    2      345     9.0359e-15     8.1647e-29
+    1    2      357     8.2135e-15     6.7462e-29
+    2    2      353     8.8389e-15     7.8126e-29
+    0    3      349     8.8275e-15     7.7925e-29
+    1    3      353     5.5970e-15     3.1326e-29
+    2    3      341     9.2760e-15     8.6045e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      349     6.3768e-15     4.0664e-29
+    1    0      347     4.8987e-15     2.3998e-29
+    2    0      351     9.0811e-15     8.2467e-29
+    0    1      347     7.9428e-15     6.3087e-29
+    1    1      345     7.9300e-15     6.2885e-29
+    2    1      349     8.6413e-15     7.4673e-29
+    0    2      357     7.6784e-15     5.8957e-29
+    1    2      353     9.6814e-15     9.3730e-29
+    2    2      343     9.5222e-15     9.0673e-29
+    0    3      349     7.9567e-15     6.3309e-29
+    1    3      357     7.9324e-15     6.2923e-29
+    2    3      347     9.6843e-15     9.3786e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      349     6.3768e-15     4.0664e-29
+    1    0      347     4.8987e-15     2.3998e-29
+    2    0      351     9.0811e-15     8.2467e-29
+    0    1      347     7.9428e-15     6.3087e-29
+    1    1      345     7.9300e-15     6.2885e-29
+    2    1      349     8.6413e-15     7.4673e-29
+    0    2      357     7.6784e-15     5.8957e-29
+    1    2      353     9.6814e-15     9.3730e-29
+    2    2      343     9.5222e-15     9.0673e-29
+    0    3      349     7.9567e-15     6.3309e-29
+    1    3      357     7.9324e-15     6.2923e-29
+    2    3      347     9.6843e-15     9.3786e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      359     6.8941e-15     4.7529e-29
+    1    0      353     9.5977e-15     9.2116e-29
+    2    0      339     8.3899e-15     7.0391e-29
+    0    1      353     4.8082e-15     2.3119e-29
+    1    1      347     9.1775e-15     8.4227e-29
+    2    1      349     9.8313e-15     9.6655e-29
+    0    2      357     5.8346e-15     3.4042e-29
+    1    2      361     4.8338e-15     2.3366e-29
+    2    2      339     8.3973e-15     7.0514e-29
+    0    3      357     9.6228e-15     9.2597e-29
+    1    3      357     8.5185e-15     7.2566e-29
+    2    3      357     6.9161e-15     4.7832e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      359     6.8941e-15     4.7529e-29
+    1    0      353     9.5977e-15     9.2116e-29
+    2    0      339     8.3899e-15     7.0391e-29
+    0    1      353     4.8082e-15     2.3119e-29
+    1    1      347     9.1775e-15     8.4227e-29
+    2    1      349     9.8313e-15     9.6655e-29
+    0    2      357     5.8346e-15     3.4042e-29
+    1    2      361     4.8338e-15     2.3366e-29
+    2    2      339     8.3973e-15     7.0514e-29
+    0    3      357     9.6228e-15     9.2597e-29
+    1    3      357     8.5185e-15     7.2566e-29
+    2    3      357     6.9161e-15     4.7832e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      347     9.6868e-15     9.3834e-29
+    1    0      353     7.9412e-15     6.3063e-29
+    2    0      347     7.2063e-15     5.1931e-29
+    0    1      341     9.2066e-15     8.4761e-29
+    1    1      339     8.2607e-15     6.8239e-29
+    2    1      341     9.9829e-15     9.9658e-29
+    0    2      359     9.8788e-15     9.7590e-29
+    1    2      353     8.0812e-15     6.5305e-29
+    2    2      337     7.3844e-15     5.4529e-29
+    0    3      369     7.8859e-15     6.2187e-29
+    1    3      341     9.1574e-15     8.3858e-29
+    2    3      349     8.3921e-15     7.0427e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      347     9.6868e-15     9.3834e-29
+    1    0      353     7.9412e-15     6.3063e-29
+    2    0      347     7.2063e-15     5.1931e-29
+    0    1      341     9.2066e-15     8.4761e-29
+    1    1      339     8.2607e-15     6.8239e-29
+    2    1      341     9.9829e-15     9.9658e-29
+    0    2      359     9.8788e-15     9.7590e-29
+    1    2      353     8.0812e-15     6.5305e-29
+    2    2      337     7.3844e-15     5.4529e-29
+    0    3      369     7.8859e-15     6.2187e-29
+    1    3      341     9.1574e-15     8.3858e-29
+    2    3      349     8.3921e-15     7.0427e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      391     6.8858e-15     4.7414e-29
+    1    0      347     7.8495e-15     6.1614e-29
+    2    0      359     5.3020e-15     2.8111e-29
+    0    1      347     7.8509e-15     6.1637e-29
+    1    1      327     9.7191e-15     9.4461e-29
+    2    1      345     8.9352e-15     7.9838e-29
+    0    2      359     7.4893e-15     5.6090e-29
+    1    2      343     7.6144e-15     5.7979e-29
+    2    2      337     8.2807e-15     6.8570e-29
+    0    3      351     9.6252e-15     9.2645e-29
+    1    3      343     8.7774e-15     7.7043e-29
+    2    3      349     9.2033e-15     8.4700e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      391     6.8858e-15     4.7414e-29
+    1    0      347     7.8495e-15     6.1614e-29
+    2    0      359     5.3020e-15     2.8111e-29
+    0    1      347     7.8509e-15     6.1637e-29
+    1    1      327     9.7191e-15     9.4461e-29
+    2    1      345     8.9352e-15     7.9838e-29
+    0    2      359     7.4893e-15     5.6090e-29
+    1    2      343     7.6144e-15     5.7979e-29
+    2    2      337     8.2807e-15     6.8570e-29
+    0    3      351     9.6252e-15     9.2645e-29
+    1    3      343     8.7774e-15     7.7043e-29
+    2    3      349     9.2033e-15     8.4700e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      343     7.5524e-15     5.7039e-29
+    1    0      345     8.4595e-15     7.1563e-29
+    2    0      333     9.7706e-15     9.5465e-29
+    0    1      345     8.9755e-15     8.0559e-29
+    1    1      341     8.3019e-15     6.8921e-29
+    2    1      353     7.2588e-15     5.2690e-29
+    0    2      337     9.4571e-15     8.9437e-29
+    1    2      339     9.3019e-15     8.6526e-29
+    2    2      353     7.3409e-15     5.3889e-29
+    0    3      347     7.5041e-15     5.6311e-29
+    1    3      345     9.2954e-15     8.6405e-29
+    2    3      345     9.6352e-15     9.2838e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      343     7.5524e-15     5.7039e-29
+    1    0      345     8.4595e-15     7.1563e-29
+    2    0      333     9.7706e-15     9.5465e-29
+    0    1      345     8.9755e-15     8.0559e-29
+    1    1      341     8.3019e-15     6.8921e-29
+    2    1      353     7.2588e-15     5.2690e-29
+    0    2      337     9.4571e-15     8.9437e-29
+    1    2      339     9.3019e-15     8.6526e-29
+    2    2      353     7.3409e-15     5.3889e-29
+    0    3      347     7.5041e-15     5.6311e-29
+    1    3      345     9.2954e-15     8.6405e-29
+    2    3      345     9.6352e-15     9.2838e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      335     8.1053e-15     6.5697e-29
+    1    0      337     9.1983e-15     8.4609e-29
+    2    0      341     7.7300e-15     5.9752e-29
+    0    1      333     7.2190e-15     5.2113e-29
+    1    1      347     8.6068e-15     7.4077e-29
+    2    1      337     9.3119e-15     8.6711e-29
+    0    2      355     8.9940e-15     8.0892e-29
+    1    2      349     7.8728e-15     6.1980e-29
+    2    2      333     9.7204e-15     9.4486e-29
+    0    3      327     4.1633e-15     1.7333e-29
+    1    3      337     8.1094e-15     6.5763e-29
+    2    3      333     9.8447e-15     9.6919e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      335     8.1053e-15     6.5697e-29
+    1    0      337     9.1983e-15     8.4609e-29
+    2    0      341     7.7300e-15     5.9752e-29
+    0    1      333     7.2190e-15     5.2113e-29
+    1    1      347     8.6068e-15     7.4077e-29
+    2    1      337     9.3119e-15     8.6711e-29
+    0    2      355     8.9940e-15     8.0892e-29
+    1    2      349     7.8728e-15     6.1980e-29
+    2    2      333     9.7204e-15     9.4486e-29
+    0    3      327     4.1633e-15     1.7333e-29
+    1    3      337     8.1094e-15     6.5763e-29
+    2    3      333     9.8447e-15     9.6919e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      341     7.9518e-15     6.3231e-29
+    1    0      343     5.4048e-15     2.9211e-29
+    2    0      371     9.4078e-15     8.8508e-29
+    0    1      337     8.7521e-15     7.6599e-29
+    1    1      333     8.8921e-15     7.9070e-29
+    2    1      327     9.3046e-15     8.6575e-29
+    0    2      333     6.8011e-15     4.6254e-29
+    1    2      343     7.8316e-15     6.1334e-29
+    2    2      331     5.9530e-15     3.5438e-29
+    0    3      343     8.8409e-15     7.8161e-29
+    1    3      339     8.0964e-15     6.5552e-29
+    2    3      327     8.9657e-15     8.0383e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      341     7.9518e-15     6.3231e-29
+    1    0      343     5.4048e-15     2.9211e-29
+    2    0      371     9.4078e-15     8.8508e-29
+    0    1      337     8.7521e-15     7.6599e-29
+    1    1      333     8.8921e-15     7.9070e-29
+    2    1      327     9.3046e-15     8.6575e-29
+    0    2      333     6.8011e-15     4.6254e-29
+    1    2      343     7.8316e-15     6.1334e-29
+    2    2      331     5.9530e-15     3.5438e-29
+    0    3      343     8.8409e-15     7.8161e-29
+    1    3      339     8.0964e-15     6.5552e-29
+    2    3      327     8.9657e-15     8.0383e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      341     8.0460e-15     6.4738e-29
+    1    0      349     7.7548e-15     6.0137e-29
+    2    0      335     7.8590e-15     6.1764e-29
+    0    1      329     8.8746e-15     7.8759e-29
+    1    1      347     5.1673e-15     2.6701e-29
+    2    1      331     9.8866e-15     9.7744e-29
+    0    2      335     8.2742e-15     6.8463e-29
+    1    2      339     9.9923e-15     9.9847e-29
+    2    2      341     9.6534e-15     9.3189e-29
+    0    3      329     9.9790e-15     9.9580e-29
+    1    3      345     9.7980e-15     9.6000e-29
+    2    3      349     9.2391e-15     8.5362e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      341     8.0460e-15     6.4738e-29
+    1    0      349     7.7548e-15     6.0137e-29
+    2    0      335     7.8590e-15     6.1764e-29
+    0    1      329     8.8746e-15     7.8759e-29
+    1    1      347     5.1673e-15     2.6701e-29
+    2    1      331     9.8866e-15     9.7744e-29
+    0    2      335     8.2742e-15     6.8463e-29
+    1    2      339     9.9923e-15     9.9847e-29
+    2    2      341     9.6534e-15     9.3189e-29
+    0    3      329     9.9790e-15     9.9580e-29
+    1    3      345     9.7980e-15     9.6000e-29
+    2    3      349     9.2391e-15     8.5362e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      341     8.3438e-15     6.9620e-29
+    1    0      357     6.4252e-15     4.1283e-29
+    2    0      329     8.0173e-15     6.4276e-29
+    0    1      349     4.3872e-15     1.9248e-29
+    1    1      333     8.0496e-15     6.4796e-29
+    2    1      339     8.9319e-15     7.9779e-29
+    0    2      343     9.0031e-15     8.1056e-29
+    1    2      347     4.2289e-15     1.7884e-29
+    2    2      341     9.8802e-15     9.7618e-29
+    0    3      333     7.6335e-15     5.8271e-29
+    1    3      327     9.3680e-15     8.7760e-29
+    2    3      325     9.2451e-15     8.5472e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      341     8.3438e-15     6.9620e-29
+    1    0      357     6.4252e-15     4.1283e-29
+    2    0      329     8.0173e-15     6.4276e-29
+    0    1      349     4.3872e-15     1.9248e-29
+    1    1      333     8.0496e-15     6.4796e-29
+    2    1      339     8.9319e-15     7.9779e-29
+    0    2      343     9.0031e-15     8.1056e-29
+    1    2      347     4.2289e-15     1.7884e-29
+    2    2      341     9.8802e-15     9.7618e-29
+    0    3      333     7.6335e-15     5.8271e-29
+    1    3      327     9.3680e-15     8.7760e-29
+    2    3      325     9.2451e-15     8.5472e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      335     4.8647e-15     2.3666e-29
+    1    0      351     9.2520e-15     8.5599e-29
+    2    0      323     9.5819e-15     9.1812e-29
+    0    1      329     7.4242e-15     5.5118e-29
+    1    1      343     8.9686e-15     8.0436e-29
+    2    1      331     8.9728e-15     8.0511e-29
+    0    2      333     9.2109e-15     8.4840e-29
+    1    2      327     9.1522e-15     8.3762e-29
+    2    2      321     9.1611e-15     8.3926e-29
+    0    3      353     9.2073e-15     8.4775e-29
+    1    3      325     9.1597e-15     8.3900e-29
+    2    3      335     9.8472e-15     9.6967e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      335     4.8647e-15     2.3666e-29
+    1    0      351     9.2520e-15     8.5599e-29
+    2    0      323     9.5819e-15     9.1812e-29
+    0    1      329     7.4242e-15     5.5118e-29
+    1    1      343     8.9686e-15     8.0436e-29
+    2    1      331     8.9728e-15     8.0511e-29
+    0    2      333     9.2109e-15     8.4840e-29
+    1    2      327     9.1522e-15     8.3762e-29
+    2    2      321     9.1611e-15     8.3926e-29
+    0    3      353     9.2073e-15     8.4775e-29
+    1    3      325     9.1597e-15     8.3900e-29
+    2    3      335     9.8472e-15     9.6967e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      345     5.3018e-15     2.8109e-29
+    1    0      335     9.7164e-15     9.4408e-29
+    2    0      343     5.8505e-15     3.4228e-29
+    0    1      337     7.5726e-15     5.7344e-29
+    1    1      333     9.6463e-15     9.3050e-29
+    2    1      363     9.1103e-15     8.2997e-29
+    0    2      343     5.9855e-15     3.5826e-29
+    1    2      333     9.1874e-15     8.4409e-29
+    2    2      337     8.4656e-15     7.1666e-29
+    0    3      327     9.3941e-15     8.8249e-29
+    1    3      341     9.6799e-15     9.3700e-29
+    2    3      359     9.7696e-15     9.5446e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      345     5.3018e-15     2.8109e-29
+    1    0      335     9.7164e-15     9.4408e-29
+    2    0      343     5.8505e-15     3.4228e-29
+    0    1      337     7.5726e-15     5.7344e-29
+    1    1      333     9.6463e-15     9.3050e-29
+    2    1      363     9.1103e-15     8.2997e-29
+    0    2      343     5.9855e-15     3.5826e-29
+    1    2      333     9.1874e-15     8.4409e-29
+    2    2      337     8.4656e-15     7.1666e-29
+    0    3      327     9.3941e-15     8.8249e-29
+    1    3      341     9.6799e-15     9.3700e-29
+    2    3      359     9.7696e-15     9.5446e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      321     9.9689e-15     9.9378e-29
+    1    0      341     9.2242e-15     8.5086e-29
+    2    0      337     8.3407e-15     6.9568e-29
+    0    1      325     9.5357e-15     9.0930e-29
+    1    1      319     8.7164e-15     7.5975e-29
+    2    1      329     9.5590e-15     9.1375e-29
+    0    2      317     9.2151e-15     8.4918e-29
+    1    2      345     8.7223e-15     7.6079e-29
+    2    2      341     9.4044e-15     8.8442e-29
+    0    3      333     7.3071e-15     5.3394e-29
+    1    3      329     8.9525e-15     8.0147e-29
+    2    3      339     8.9748e-15     8.0547e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      321     9.9689e-15     9.9378e-29
+    1    0      341     9.2242e-15     8.5086e-29
+    2    0      337     8.3407e-15     6.9568e-29
+    0    1      325     9.5357e-15     9.0930e-29
+    1    1      319     8.7164e-15     7.5975e-29
+    2    1      329     9.5590e-15     9.1375e-29
+    0    2      317     9.2151e-15     8.4918e-29
+    1    2      345     8.7223e-15     7.6079e-29
+    2    2      341     9.4044e-15     8.8442e-29
+    0    3      333     7.3071e-15     5.3394e-29
+    1    3      329     8.9525e-15     8.0147e-29
+    2    3      339     8.9748e-15     8.0547e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      323     9.5413e-15     9.1036e-29
+    1    0      335     7.5533e-15     5.7052e-29
+    2    0      339     6.1682e-15     3.8047e-29
+    0    1      321     9.7780e-15     9.5610e-29
+    1    1      337     9.8761e-15     9.7538e-29
+    2    1      337     9.6915e-15     9.3926e-29
+    0    2      327     8.5373e-15     7.2885e-29
+    1    2      363     9.2793e-15     8.6106e-29
+    2    2      335     6.4788e-15     4.1975e-29
+    0    3      343     6.5789e-15     4.3283e-29
+    1    3      331     9.6627e-15     9.3368e-29
+    2    3      333     9.4964e-15     9.0181e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      323     9.5413e-15     9.1036e-29
+    1    0      335     7.5533e-15     5.7052e-29
+    2    0      339     6.1682e-15     3.8047e-29
+    0    1      321     9.7780e-15     9.5610e-29
+    1    1      337     9.8761e-15     9.7538e-29
+    2    1      337     9.6915e-15     9.3926e-29
+    0    2      327     8.5373e-15     7.2885e-29
+    1    2      363     9.2793e-15     8.6106e-29
+    2    2      335     6.4788e-15     4.1975e-29
+    0    3      343     6.5789e-15     4.3283e-29
+    1    3      331     9.6627e-15     9.3368e-29
+    2    3      333     9.4964e-15     9.0181e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      337     8.7820e-15     7.7123e-29
+    1    0      335     8.0485e-15     6.4779e-29
+    2    0      321     8.8472e-15     7.8273e-29
+    0    1      333     9.4800e-15     8.9870e-29
+    1    1      323     8.0359e-15     6.4576e-29
+    2    1      341     8.1464e-15     6.6364e-29
+    0    2      329     7.4256e-15     5.5140e-29
+    1    2      339     6.9346e-15     4.8088e-29
+    2    2      345     8.5176e-15     7.2549e-29
+    0    3      321     9.9262e-15     9.8530e-29
+    1    3      331     7.2135e-15     5.2035e-29
+    2    3      331     9.7284e-15     9.4642e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      337     8.7820e-15     7.7123e-29
+    1    0      335     8.0485e-15     6.4779e-29
+    2    0      321     8.8472e-15     7.8273e-29
+    0    1      333     9.4800e-15     8.9870e-29
+    1    1      323     8.0359e-15     6.4576e-29
+    2    1      341     8.1464e-15     6.6364e-29
+    0    2      329     7.4256e-15     5.5140e-29
+    1    2      339     6.9346e-15     4.8088e-29
+    2    2      345     8.5176e-15     7.2549e-29
+    0    3      321     9.9262e-15     9.8530e-29
+    1    3      331     7.2135e-15     5.2035e-29
+    2    3      331     9.7284e-15     9.4642e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      327     7.1229e-15     5.0735e-29
+    1    0      331     7.8347e-15     6.1383e-29
+    2    0      327     7.6534e-15     5.8575e-29
+    0    1      323     8.4738e-15     7.1805e-29
+    1    1      353     6.5258e-15     4.2586e-29
+    2    1      323     8.7699e-15     7.6912e-29
+    0    2      325     9.2202e-15     8.5013e-29
+    1    2      335     9.4580e-15     8.9454e-29
+    2    2      339     5.2911e-15     2.7995e-29
+    0    3      333     9.8483e-15     9.6989e-29
+    1    3      331     9.6048e-15     9.2252e-29
+    2    3      345     8.4411e-15     7.1251e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      327     7.1229e-15     5.0735e-29
+    1    0      331     7.8347e-15     6.1383e-29
+    2    0      327     7.6534e-15     5.8575e-29
+    0    1      323     8.4738e-15     7.1805e-29
+    1    1      353     6.5258e-15     4.2586e-29
+    2    1      323     8.7699e-15     7.6912e-29
+    0    2      325     9.2202e-15     8.5013e-29
+    1    2      335     9.4580e-15     8.9454e-29
+    2    2      339     5.2911e-15     2.7995e-29
+    0    3      333     9.8483e-15     9.6989e-29
+    1    3      331     9.6048e-15     9.2252e-29
+    2    3      345     8.4411e-15     7.1251e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      331     7.6355e-15     5.8300e-29
+    1    0      329     5.0513e-15     2.5516e-29
+    2    0      329     9.4384e-15     8.9084e-29
+    0    1      321     7.8733e-15     6.1989e-29
+    1    1      321     9.7630e-15     9.5316e-29
+    2    1      319     9.5690e-15     9.1566e-29
+    0    2      333     8.2707e-15     6.8404e-29
+    1    2      331     8.2803e-15     6.8564e-29
+    2    2      331     9.3969e-15     8.8302e-29
+    0    3      341     1.9323e-15     3.7339e-30
+    1    3      331     8.8444e-15     7.8224e-29
+    2    3      327     9.4940e-15     9.0136e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      331     7.6355e-15     5.8300e-29
+    1    0      329     5.0513e-15     2.5516e-29
+    2    0      329     9.4384e-15     8.9084e-29
+    0    1      321     7.8733e-15     6.1989e-29
+    1    1      321     9.7630e-15     9.5316e-29
+    2    1      319     9.5690e-15     9.1566e-29
+    0    2      333     8.2707e-15     6.8404e-29
+    1    2      331     8.2803e-15     6.8564e-29
+    2    2      331     9.3969e-15     8.8302e-29
+    0    3      341     1.9323e-15     3.7339e-30
+    1    3      331     8.8444e-15     7.8224e-29
+    2    3      327     9.4940e-15     9.0136e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      341     1.7529e-15     3.0727e-30
+    1    0      331     6.9072e-15     4.7710e-29
+    2    0      323     9.5571e-15     9.1338e-29
+    0    1      333     9.5213e-15     9.0655e-29
+    1    1      317     8.4405e-15     7.1243e-29
+    2    1      323     8.2712e-15     6.8412e-29
+    0    2      325     8.6518e-15     7.4854e-29
+    1    2      333     9.4586e-15     8.9466e-29
+    2    2      335     9.1850e-15     8.4365e-29
+    0    3      317     8.6175e-15     7.4262e-29
+    1    3      323     7.0993e-15     5.0400e-29
+    2    3      325     9.5613e-15     9.1418e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      341     1.7529e-15     3.0727e-30
+    1    0      331     6.9072e-15     4.7710e-29
+    2    0      323     9.5571e-15     9.1338e-29
+    0    1      333     9.5213e-15     9.0655e-29
+    1    1      317     8.4405e-15     7.1243e-29
+    2    1      323     8.2712e-15     6.8412e-29
+    0    2      325     8.6518e-15     7.4854e-29
+    1    2      333     9.4586e-15     8.9466e-29
+    2    2      335     9.1850e-15     8.4365e-29
+    0    3      317     8.6175e-15     7.4262e-29
+    1    3      323     7.0993e-15     5.0400e-29
+    2    3      325     9.5613e-15     9.1418e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      327     8.3284e-15     6.9362e-29
+    1    0      321     9.5148e-15     9.0532e-29
+    2    0      335     7.9380e-15     6.3011e-29
+    0    1      317     7.8263e-15     6.1251e-29
+    1    1      329     8.3328e-15     6.9436e-29
+    2    1      309     8.3488e-15     6.9702e-29
+    0    2      323     7.7990e-15     6.0824e-29
+    1    2      317     9.0439e-15     8.1792e-29
+    2    2      331     9.3220e-15     8.6900e-29
+    0    3      343     9.9520e-15     9.9042e-29
+    1    3      317     8.7024e-15     7.5731e-29
+    2    3      317     7.9659e-15     6.3455e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      327     8.3284e-15     6.9362e-29
+    1    0      321     9.5148e-15     9.0532e-29
+    2    0      335     7.9380e-15     6.3011e-29
+    0    1      317     7.8263e-15     6.1251e-29
+    1    1      329     8.3328e-15     6.9436e-29
+    2    1      309     8.3488e-15     6.9702e-29
+    0    2      323     7.7990e-15     6.0824e-29
+    1    2      317     9.0439e-15     8.1792e-29
+    2    2      331     9.3220e-15     8.6900e-29
+    0    3      343     9.9520e-15     9.9042e-29
+    1    3      317     8.7024e-15     7.5731e-29
+    2    3      317     7.9659e-15     6.3455e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      311     9.9715e-15     9.9431e-29
+    1    0      329     6.6864e-15     4.4708e-29
+    2    0      347     7.3505e-15     5.4030e-29
+    0    1      323     9.2781e-15     8.6083e-29
+    1    1      339     6.3572e-15     4.0414e-29
+    2    1      327     6.6112e-15     4.3708e-29
+    0    2      317     8.5485e-15     7.3077e-29
+    1    2      327     8.1683e-15     6.6722e-29
+    2    2      319     9.4454e-15     8.9216e-29
+    0    3      329     8.8871e-15     7.8980e-29
+    1    3      343     4.9857e-15     2.4857e-29
+    2    3      319     5.6981e-15     3.2469e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      311     9.9715e-15     9.9431e-29
+    1    0      329     6.6864e-15     4.4708e-29
+    2    0      347     7.3505e-15     5.4030e-29
+    0    1      323     9.2781e-15     8.6083e-29
+    1    1      339     6.3572e-15     4.0414e-29
+    2    1      327     6.6112e-15     4.3708e-29
+    0    2      317     8.5485e-15     7.3077e-29
+    1    2      327     8.1683e-15     6.6722e-29
+    2    2      319     9.4454e-15     8.9216e-29
+    0    3      329     8.8871e-15     7.8980e-29
+    1    3      343     4.9857e-15     2.4857e-29
+    2    3      319     5.6981e-15     3.2469e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      327     8.1620e-15     6.6619e-29
+    1    0      323     6.4077e-15     4.1058e-29
+    2    0      315     7.8011e-15     6.0857e-29
+    0    1      329     7.8123e-15     6.1032e-29
+    1    1      319     8.4592e-15     7.1557e-29
+    2    1      321     6.6960e-15     4.4837e-29
+    0    2      319     9.5773e-15     9.1724e-29
+    1    2      333     5.9620e-15     3.5546e-29
+    2    2      333     6.9141e-15     4.7804e-29
+    0    3      317     8.6093e-15     7.4120e-29
+    1    3      321     9.3775e-15     8.7938e-29
+    2    3      313     9.6021e-15     9.2201e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      327     8.1620e-15     6.6619e-29
+    1    0      323     6.4077e-15     4.1058e-29
+    2    0      315     7.8011e-15     6.0857e-29
+    0    1      329     7.8123e-15     6.1032e-29
+    1    1      319     8.4592e-15     7.1557e-29
+    2    1      321     6.6960e-15     4.4837e-29
+    0    2      319     9.5773e-15     9.1724e-29
+    1    2      333     5.9620e-15     3.5546e-29
+    2    2      333     6.9141e-15     4.7804e-29
+    0    3      317     8.6093e-15     7.4120e-29
+    1    3      321     9.3775e-15     8.7938e-29
+    2    3      313     9.6021e-15     9.2201e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      329     8.3151e-15     6.9141e-29
+    1    0      327     7.5109e-15     5.6413e-29
+    2    0      325     9.3352e-15     8.7145e-29
+    0    1      323     8.3173e-15     6.9178e-29
+    1    1      339     8.9074e-15     7.9341e-29
+    2    1      333     9.2945e-15     8.6388e-29
+    0    2      325     8.9011e-15     7.9229e-29
+    1    2      335     7.4848e-15     5.6022e-29
+    2    2      317     8.9435e-15     7.9986e-29
+    0    3      313     8.8982e-15     7.9178e-29
+    1    3      317     9.4741e-15     8.9759e-29
+    2    3      347     6.7505e-15     4.5570e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      329     8.3151e-15     6.9141e-29
+    1    0      327     7.5109e-15     5.6413e-29
+    2    0      325     9.3352e-15     8.7145e-29
+    0    1      323     8.3173e-15     6.9178e-29
+    1    1      339     8.9074e-15     7.9341e-29
+    2    1      333     9.2945e-15     8.6388e-29
+    0    2      325     8.9011e-15     7.9229e-29
+    1    2      335     7.4848e-15     5.6022e-29
+    2    2      317     8.9435e-15     7.9986e-29
+    0    3      313     8.8982e-15     7.9178e-29
+    1    3      317     9.4741e-15     8.9759e-29
+    2    3      347     6.7505e-15     4.5570e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      323     6.4208e-15     4.1227e-29
+    1    0      323     9.6275e-15     9.2690e-29
+    2    0      317     9.4246e-15     8.8822e-29
+    0    1      323     8.8595e-15     7.8491e-29
+    1    1      323     9.3385e-15     8.7207e-29
+    2    1      323     7.9885e-15     6.3817e-29
+    0    2      327     8.3899e-15     7.0391e-29
+    1    2      325     8.2962e-15     6.8828e-29
+    2    2      317     8.2798e-15     6.8555e-29
+    0    3      323     6.3972e-15     4.0925e-29
+    1    3      325     9.1359e-15     8.3464e-29
+    2    3      339     6.2214e-15     3.8706e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      323     6.4208e-15     4.1227e-29
+    1    0      323     9.6275e-15     9.2690e-29
+    2    0      317     9.4246e-15     8.8822e-29
+    0    1      323     8.8595e-15     7.8491e-29
+    1    1      323     9.3385e-15     8.7207e-29
+    2    1      323     7.9885e-15     6.3817e-29
+    0    2      327     8.3899e-15     7.0391e-29
+    1    2      325     8.2962e-15     6.8828e-29
+    2    2      317     8.2798e-15     6.8555e-29
+    0    3      323     6.3972e-15     4.0925e-29
+    1    3      325     9.1359e-15     8.3464e-29
+    2    3      339     6.2214e-15     3.8706e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      317     7.7453e-15     5.9990e-29
+    1    0      313     9.5426e-15     9.1061e-29
+    2    0      327     9.6798e-15     9.3698e-29
+    0    1      321     9.3320e-15     8.7086e-29
+    1    1      329     6.7725e-15     4.5867e-29
+    2    1      319     9.6946e-15     9.3985e-29
+    0    2      323     8.5592e-15     7.3260e-29
+    1    2      319     5.5914e-15     3.1264e-29
+    2    2      317     9.3952e-15     8.8269e-29
+    0    3      319     7.9113e-15     6.2589e-29
+    1    3      325     9.0781e-15     8.2412e-29
+    2    3      327     6.6386e-15     4.4072e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      317     7.7453e-15     5.9990e-29
+    1    0      313     9.5426e-15     9.1061e-29
+    2    0      327     9.6798e-15     9.3698e-29
+    0    1      321     9.3320e-15     8.7086e-29
+    1    1      329     6.7725e-15     4.5867e-29
+    2    1      319     9.6946e-15     9.3985e-29
+    0    2      323     8.5592e-15     7.3260e-29
+    1    2      319     5.5914e-15     3.1264e-29
+    2    2      317     9.3952e-15     8.8269e-29
+    0    3      319     7.9113e-15     6.2589e-29
+    1    3      325     9.0781e-15     8.2412e-29
+    2    3      327     6.6386e-15     4.4072e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      333     9.4593e-15     8.9478e-29
+    1    0      329     7.7909e-15     6.0698e-29
+    2    0      327     8.6453e-15     7.4742e-29
+    0    1      335     9.4039e-15     8.8433e-29
+    1    1      341     5.8611e-15     3.4353e-29
+    2    1      325     9.7924e-15     9.5891e-29
+    0    2      331     4.5772e-15     2.0950e-29
+    1    2      361     5.7017e-15     3.2509e-29
+    2    2      317     8.5785e-15     7.3591e-29
+    0    3      321     7.9991e-15     6.3985e-29
+    1    3      319     9.3837e-15     8.8053e-29
+    2    3      331     8.0967e-15     6.5556e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      333     9.4593e-15     8.9478e-29
+    1    0      329     7.7909e-15     6.0698e-29
+    2    0      327     8.6453e-15     7.4742e-29
+    0    1      335     9.4039e-15     8.8433e-29
+    1    1      341     5.8611e-15     3.4353e-29
+    2    1      325     9.7924e-15     9.5891e-29
+    0    2      331     4.5772e-15     2.0950e-29
+    1    2      361     5.7017e-15     3.2509e-29
+    2    2      317     8.5785e-15     7.3591e-29
+    0    3      321     7.9991e-15     6.3985e-29
+    1    3      319     9.3837e-15     8.8053e-29
+    2    3      331     8.0967e-15     6.5556e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      327     7.0142e-15     4.9198e-29
+    1    0      329     9.2828e-15     8.6171e-29
+    2    0      317     9.1333e-15     8.3417e-29
+    0    1      317     9.8172e-15     9.6378e-29
+    1    1      325     9.2370e-15     8.5321e-29
+    2    1      325     7.6717e-15     5.8856e-29
+    0    2      327     7.4878e-15     5.6067e-29
+    1    2      323     9.2616e-15     8.5777e-29
+    2    2      313     9.7440e-15     9.4945e-29
+    0    3      327     8.4828e-15     7.1957e-29
+    1    3      327     9.5323e-15     9.0865e-29
+    2    3      321     8.7241e-15     7.6111e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      327     7.0142e-15     4.9198e-29
+    1    0      329     9.2828e-15     8.6171e-29
+    2    0      317     9.1333e-15     8.3417e-29
+    0    1      317     9.8172e-15     9.6378e-29
+    1    1      325     9.2370e-15     8.5321e-29
+    2    1      325     7.6717e-15     5.8856e-29
+    0    2      327     7.4878e-15     5.6067e-29
+    1    2      323     9.2616e-15     8.5777e-29
+    2    2      313     9.7440e-15     9.4945e-29
+    0    3      327     8.4828e-15     7.1957e-29
+    1    3      327     9.5323e-15     9.0865e-29
+    2    3      321     8.7241e-15     7.6111e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      313     8.2649e-15     6.8309e-29
+    1    0      371     9.9086e-15     9.8181e-29
+    2    0      337     3.5454e-15     1.2570e-29
+    0    1      349     9.2233e-15     8.5070e-29
+    1    1      319     7.4860e-15     5.6040e-29
+    2    1      319     7.2493e-15     5.2552e-29
+    0    2      323     7.7648e-15     6.0292e-29
+    1    2      325     8.3013e-15     6.8911e-29
+    2    2      331     6.9468e-15     4.8257e-29
+    0    3      327     6.8494e-15     4.6914e-29
+    1    3      317     6.7216e-15     4.5180e-29
+    2    3      331     7.3625e-15     5.4206e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      313     8.2649e-15     6.8309e-29
+    1    0      371     9.9086e-15     9.8181e-29
+    2    0      337     3.5454e-15     1.2570e-29
+    0    1      349     9.2233e-15     8.5070e-29
+    1    1      319     7.4860e-15     5.6040e-29
+    2    1      319     7.2493e-15     5.2552e-29
+    0    2      323     7.7648e-15     6.0292e-29
+    1    2      325     8.3013e-15     6.8911e-29
+    2    2      331     6.9468e-15     4.8257e-29
+    0    3      327     6.8494e-15     4.6914e-29
+    1    3      317     6.7216e-15     4.5180e-29
+    2    3      331     7.3625e-15     5.4206e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      333     6.4091e-15     4.1076e-29
+    1    0      341     9.4399e-15     8.9111e-29
+    2    0      323     7.9686e-15     6.3499e-29
+    0    1      317     8.3290e-15     6.9372e-29
+    1    1      331     8.0508e-15     6.4815e-29
+    2    1      331     7.0306e-15     4.9429e-29
+    0    2      331     9.2499e-15     8.5561e-29
+    1    2      339     9.4062e-15     8.8477e-29
+    2    2      341     9.1262e-15     8.3288e-29
+    0    3      325     9.9362e-15     9.8728e-29
+    1    3      325     9.2708e-15     8.5948e-29
+    2    3      331     7.4014e-15     5.4780e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      333     6.4091e-15     4.1076e-29
+    1    0      341     9.4399e-15     8.9111e-29
+    2    0      323     7.9686e-15     6.3499e-29
+    0    1      317     8.3290e-15     6.9372e-29
+    1    1      331     8.0508e-15     6.4815e-29
+    2    1      331     7.0306e-15     4.9429e-29
+    0    2      331     9.2499e-15     8.5561e-29
+    1    2      339     9.4062e-15     8.8477e-29
+    2    2      341     9.1262e-15     8.3288e-29
+    0    3      325     9.9362e-15     9.8728e-29
+    1    3      325     9.2708e-15     8.5948e-29
+    2    3      331     7.4014e-15     5.4780e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      351     8.5420e-15     7.2966e-29
+    1    0      319     9.8896e-15     9.7804e-29
+    2    0      341     8.2798e-15     6.8555e-29
+    0    1      329     8.2870e-15     6.8674e-29
+    1    1      321     8.8216e-15     7.7820e-29
+    2    1      329     9.7544e-15     9.5149e-29
+    0    2      351     6.5448e-15     4.2834e-29
+    1    2      341     9.9472e-15     9.8948e-29
+    2    2      341     9.3878e-15     8.8130e-29
+    0    3      325     7.8229e-15     6.1198e-29
+    1    3      331     5.9284e-15     3.5146e-29
+    2    3      349     6.5890e-15     4.3415e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      351     8.5420e-15     7.2966e-29
+    1    0      319     9.8896e-15     9.7804e-29
+    2    0      341     8.2798e-15     6.8555e-29
+    0    1      329     8.2870e-15     6.8674e-29
+    1    1      321     8.8216e-15     7.7820e-29
+    2    1      329     9.7544e-15     9.5149e-29
+    0    2      351     6.5448e-15     4.2834e-29
+    1    2      341     9.9472e-15     9.8948e-29
+    2    2      341     9.3878e-15     8.8130e-29
+    0    3      325     7.8229e-15     6.1198e-29
+    1    3      331     5.9284e-15     3.5146e-29
+    2    3      349     6.5890e-15     4.3415e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      341     9.1961e-15     8.4569e-29
+    1    0      355     7.1489e-15     5.1106e-29
+    2    0      349     9.9616e-15     9.9234e-29
+    0    1      351     9.1128e-15     8.3043e-29
+    1    1      345     6.0475e-15     3.6573e-29
+    2    1      335     8.9543e-15     8.0179e-29
+    0    2      323     8.7519e-15     7.6596e-29
+    1    2      353     8.9455e-15     8.0021e-29
+    2    2      355     9.8717e-15     9.7451e-29
+    0    3      345     8.8629e-15     7.8552e-29
+    1    3      343     9.5649e-15     9.1487e-29
+    2    3      339     7.0531e-15     4.9746e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      341     9.1961e-15     8.4569e-29
+    1    0      355     7.1489e-15     5.1106e-29
+    2    0      349     9.9616e-15     9.9234e-29
+    0    1      351     9.1128e-15     8.3043e-29
+    1    1      345     6.0475e-15     3.6573e-29
+    2    1      335     8.9543e-15     8.0179e-29
+    0    2      323     8.7519e-15     7.6596e-29
+    1    2      353     8.9455e-15     8.0021e-29
+    2    2      355     9.8717e-15     9.7451e-29
+    0    3      345     8.8629e-15     7.8552e-29
+    1    3      343     9.5649e-15     9.1487e-29
+    2    3      339     7.0531e-15     4.9746e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      337     6.0620e-15     3.6748e-29
+    1    0      353     9.8795e-15     9.7605e-29
+    2    0      361     9.9160e-15     9.8327e-29
+    0    1      347     8.8844e-15     7.8932e-29
+    1    1      339     8.4459e-15     7.1333e-29
+    2    1      349     4.7541e-15     2.2602e-29
+    0    2      345     9.7411e-15     9.4889e-29
+    1    2      353     8.0099e-15     6.4158e-29
+    2    2      339     8.9115e-15     7.9416e-29
+    0    3      339     8.5335e-15     7.2821e-29
+    1    3      337     8.8756e-15     7.8775e-29
+    2    3      347     3.0323e-15     9.1950e-30
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      337     6.0620e-15     3.6748e-29
+    1    0      353     9.8795e-15     9.7605e-29
+    2    0      361     9.9160e-15     9.8327e-29
+    0    1      347     8.8844e-15     7.8932e-29
+    1    1      339     8.4459e-15     7.1333e-29
+    2    1      349     4.7541e-15     2.2602e-29
+    0    2      345     9.7411e-15     9.4889e-29
+    1    2      353     8.0099e-15     6.4158e-29
+    2    2      339     8.9115e-15     7.9416e-29
+    0    3      339     8.5335e-15     7.2821e-29
+    1    3      337     8.8756e-15     7.8775e-29
+    2    3      347     3.0323e-15     9.1950e-30
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      343     9.7245e-15     9.4566e-29
+    1    0      333     9.9514e-15     9.9031e-29
+    2    0      335     6.1147e-15     3.7389e-29
+    0    1      341     4.7155e-15     2.2236e-29
+    1    1      341     9.8096e-15     9.6229e-29
+    2    1      325     8.7435e-15     7.6448e-29
+    0    2      337     8.5271e-15     7.2712e-29
+    1    2      351     3.9808e-15     1.5847e-29
+    2    2      343     9.8885e-15     9.7782e-29
+    0    3      345     5.9807e-15     3.5769e-29
+    1    3      343     9.1169e-15     8.3118e-29
+    2    3      341     5.0320e-15     2.5321e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      343     9.7245e-15     9.4566e-29
+    1    0      333     9.9514e-15     9.9031e-29
+    2    0      335     6.1147e-15     3.7389e-29
+    0    1      341     4.7155e-15     2.2236e-29
+    1    1      341     9.8096e-15     9.6229e-29
+    2    1      325     8.7435e-15     7.6448e-29
+    0    2      337     8.5271e-15     7.2712e-29
+    1    2      351     3.9808e-15     1.5847e-29
+    2    2      343     9.8885e-15     9.7782e-29
+    0    3      345     5.9807e-15     3.5769e-29
+    1    3      343     9.1169e-15     8.3118e-29
+    2    3      341     5.0320e-15     2.5321e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      353     9.3898e-15     8.8167e-29
+    1    0      349     6.2232e-15     3.8728e-29
+    2    0      357     9.3053e-15     8.6589e-29
+    0    1      357     6.2120e-15     3.8589e-29
+    1    1      335     8.5234e-15     7.2648e-29
+    2    1      341     8.8462e-15     7.8256e-29
+    0    2      381     8.1489e-15     6.6404e-29
+    1    2      351     9.8754e-15     9.7524e-29
+    2    2      353     9.6231e-15     9.2603e-29
+    0    3      335     8.3592e-15     6.9877e-29
+    1    3      343     8.8695e-15     7.8669e-29
+    2    3      355     9.0784e-15     8.2417e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      353     9.3898e-15     8.8167e-29
+    1    0      349     6.2232e-15     3.8728e-29
+    2    0      357     9.3053e-15     8.6589e-29
+    0    1      357     6.2120e-15     3.8589e-29
+    1    1      335     8.5234e-15     7.2648e-29
+    2    1      341     8.8462e-15     7.8256e-29
+    0    2      381     8.1489e-15     6.6404e-29
+    1    2      351     9.8754e-15     9.7524e-29
+    2    2      353     9.6231e-15     9.2603e-29
+    0    3      335     8.3592e-15     6.9877e-29
+    1    3      343     8.8695e-15     7.8669e-29
+    2    3      355     9.0784e-15     8.2417e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      337     9.4163e-15     8.8667e-29
+    1    0      333     9.1280e-15     8.3320e-29
+    2    0      339     6.8411e-15     4.6801e-29
+    0    1      343     7.7427e-15     5.9950e-29
+    1    1      345     7.0913e-15     5.0287e-29
+    2    1      347     8.3693e-15     7.0046e-29
+    0    2      337     8.1329e-15     6.6144e-29
+    1    2      347     9.5360e-15     9.0935e-29
+    2    2      353     9.1595e-15     8.3896e-29
+    0    3      341     9.6006e-15     9.2171e-29
+    1    3      347     6.1171e-15     3.7418e-29
+    2    3      337     8.5438e-15     7.2997e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      337     9.4163e-15     8.8667e-29
+    1    0      333     9.1280e-15     8.3320e-29
+    2    0      339     6.8411e-15     4.6801e-29
+    0    1      343     7.7427e-15     5.9950e-29
+    1    1      345     7.0913e-15     5.0287e-29
+    2    1      347     8.3693e-15     7.0046e-29
+    0    2      337     8.1329e-15     6.6144e-29
+    1    2      347     9.5360e-15     9.0935e-29
+    2    2      353     9.1595e-15     8.3896e-29
+    0    3      341     9.6006e-15     9.2171e-29
+    1    3      347     6.1171e-15     3.7418e-29
+    2    3      337     8.5438e-15     7.2997e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      345     8.2422e-15     6.7934e-29
+    1    0      339     9.4780e-15     8.9833e-29
+    2    0      335     9.2310e-15     8.5211e-29
+    0    1      339     7.3101e-15     5.3438e-29
+    1    1      343     7.6438e-15     5.8428e-29
+    2    1      327     9.5748e-15     9.1677e-29
+    0    2      347     7.2725e-15     5.2889e-29
+    1    2      335     9.1491e-15     8.3705e-29
+    2    2      345     7.1489e-15     5.1106e-29
+    0    3      339     9.8054e-15     9.6146e-29
+    1    3      349     7.2796e-15     5.2992e-29
+    2    3      349     7.6918e-15     5.9164e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      345     8.2422e-15     6.7934e-29
+    1    0      339     9.4780e-15     8.9833e-29
+    2    0      335     9.2310e-15     8.5211e-29
+    0    1      339     7.3101e-15     5.3438e-29
+    1    1      343     7.6438e-15     5.8428e-29
+    2    1      327     9.5748e-15     9.1677e-29
+    0    2      347     7.2725e-15     5.2889e-29
+    1    2      335     9.1491e-15     8.3705e-29
+    2    2      345     7.1489e-15     5.1106e-29
+    0    3      339     9.8054e-15     9.6146e-29
+    1    3      349     7.2796e-15     5.2992e-29
+    2    3      349     7.6918e-15     5.9164e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      363     9.4743e-15     8.9761e-29
+    1    0      353     7.0124e-15     4.9174e-29
+    2    0      349     6.3114e-15     3.9834e-29
+    0    1      359     9.1708e-15     8.4103e-29
+    1    1      349     6.3426e-15     4.0229e-29
+    2    1      345     9.9867e-15     9.9735e-29
+    0    2      365     7.8563e-15     6.1722e-29
+    1    2      341     9.8118e-15     9.6272e-29
+    2    2      339     9.5257e-15     9.0738e-29
+    0    3      365     6.8321e-15     4.6678e-29
+    1    3      349     8.9032e-15     7.9266e-29
+    2    3      353     5.5544e-15     3.0852e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      363     9.4743e-15     8.9761e-29
+    1    0      353     7.0124e-15     4.9174e-29
+    2    0      349     6.3114e-15     3.9834e-29
+    0    1      359     9.1708e-15     8.4103e-29
+    1    1      349     6.3426e-15     4.0229e-29
+    2    1      345     9.9867e-15     9.9735e-29
+    0    2      365     7.8563e-15     6.1722e-29
+    1    2      341     9.8118e-15     9.6272e-29
+    2    2      339     9.5257e-15     9.0738e-29
+    0    3      365     6.8321e-15     4.6678e-29
+    1    3      349     8.9032e-15     7.9266e-29
+    2    3      353     5.5544e-15     3.0852e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      351     9.5522e-15     9.1245e-29
+    1    0      367     8.3618e-15     6.9920e-29
+    2    0      355     6.9167e-15     4.7841e-29
+    0    1      351     8.9204e-15     7.9573e-29
+    1    1      369     8.0922e-15     6.5483e-29
+    2    1      339     9.3857e-15     8.8092e-29
+    0    2      367     9.6007e-15     9.2174e-29
+    1    2      355     6.4583e-15     4.1709e-29
+    2    2      355     8.7652e-15     7.6829e-29
+    0    3      351     9.7196e-15     9.4470e-29
+    1    3      351     7.8948e-15     6.2329e-29
+    2    3      355     6.2537e-15     3.9109e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      351     9.5522e-15     9.1245e-29
+    1    0      367     8.3618e-15     6.9920e-29
+    2    0      355     6.9167e-15     4.7841e-29
+    0    1      351     8.9204e-15     7.9573e-29
+    1    1      369     8.0922e-15     6.5483e-29
+    2    1      339     9.3857e-15     8.8092e-29
+    0    2      367     9.6007e-15     9.2174e-29
+    1    2      355     6.4583e-15     4.1709e-29
+    2    2      355     8.7652e-15     7.6829e-29
+    0    3      351     9.7196e-15     9.4470e-29
+    1    3      351     7.8948e-15     6.2329e-29
+    2    3      355     6.2537e-15     3.9109e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      359     9.5208e-15     9.0645e-29
+    1    0      345     9.4539e-15     8.9376e-29
+    2    0      351     5.7619e-15     3.3199e-29
+    0    1      351     6.6506e-15     4.4230e-29
+    1    1      367     8.8131e-15     7.7670e-29
+    2    1      355     8.3421e-15     6.9590e-29
+    0    2      359     9.8819e-15     9.7652e-29
+    1    2      343     9.1591e-15     8.3888e-29
+    2    2      349     9.9538e-15     9.9078e-29
+    0    3      339     9.9582e-15     9.9166e-29
+    1    3      363     6.8293e-15     4.6639e-29
+    2    3      349     6.9742e-15     4.8639e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      359     9.5208e-15     9.0645e-29
+    1    0      345     9.4539e-15     8.9376e-29
+    2    0      351     5.7619e-15     3.3199e-29
+    0    1      351     6.6506e-15     4.4230e-29
+    1    1      367     8.8131e-15     7.7670e-29
+    2    1      355     8.3421e-15     6.9590e-29
+    0    2      359     9.8819e-15     9.7652e-29
+    1    2      343     9.1591e-15     8.3888e-29
+    2    2      349     9.9538e-15     9.9078e-29
+    0    3      339     9.9582e-15     9.9166e-29
+    1    3      363     6.8293e-15     4.6639e-29
+    2    3      349     6.9742e-15     4.8639e-29
+
+Solving quark propagator, flavor = 1:
+  color spin   Nconv      diff           diff2
+    0    0      357     4.1156e-15     1.6938e-29
+    1    0      359     7.7734e-15     6.0425e-29
+    2    0      349     9.2887e-15     8.6279e-29
+    0    1      349     9.4029e-15     8.8414e-29
+    1    1      349     3.9011e-15     1.5218e-29
+    2    1      349     9.7759e-15     9.5568e-29
+    0    2      355     8.4229e-15     7.0945e-29
+    1    2      345     8.1651e-15     6.6669e-29
+    2    2      349     7.5870e-15     5.7562e-29
+    0    3      355     7.9412e-15     6.3062e-29
+    1    3      363     7.8355e-15     6.1395e-29
+    2    3      357     9.1782e-15     8.4239e-29
+
+Solving quark propagator, flavor = 2:
+  color spin   Nconv      diff           diff2
+    0    0      357     4.1156e-15     1.6938e-29
+    1    0      359     7.7734e-15     6.0425e-29
+    2    0      349     9.2887e-15     8.6279e-29
+    0    1      349     9.4029e-15     8.8414e-29
+    1    1      349     3.9011e-15     1.5218e-29
+    2    1      349     9.7759e-15     9.5568e-29
+    0    2      355     8.4229e-15     7.0945e-29
+    1    2      345     8.1651e-15     6.6669e-29
+    2    2      349     7.5870e-15     5.7562e-29
+    0    3      355     7.9412e-15     6.3062e-29
+    1    3      363     7.8355e-15     6.1395e-29
+    2    3      357     9.1782e-15     8.4239e-29
+
+The propagator Sq.mult(gm)'s trace:
+Flavor = 1
+     0    0.000000000000e+00   -2.420101109128e-02
+     1    5.551115123126e-15    1.912666254806e-02
+     2   -1.554312234475e-15   -1.387581352783e-02
+     3   -2.220446049250e-16    1.985795656865e-02
+     4   -3.885780586188e-15   -8.516118690532e-03
+     5   -1.221245327088e-15    3.134577786602e-02
+     6   -2.664535259100e-15    3.535080844820e-02
+     7    1.554312234475e-15    2.370553689140e-03
+     8   -3.330669073875e-16    2.856734852053e-03
+     9    3.330669073875e-15    4.291499190356e-04
+    10   -4.440892098501e-16   -2.675041748401e-02
+    11   -1.776356839400e-15   -6.593063360907e-02
+    12   -4.773959005888e-15   -9.262343210914e-04
+    13    1.887379141863e-15   -1.316692215825e-02
+    14   -8.881784197001e-16    1.149780945671e-02
+    15   -6.217248937901e-15   -5.599337247045e-02
+    16   -8.881784197001e-16   -7.608809734819e-02
+    17    2.886579864025e-15   -3.281912228291e-03
+    18    3.774758283726e-15    1.368422062734e-02
+    19   -8.881784197001e-16    6.145947729439e-03
+    20   -3.219646771413e-15    2.004104148148e-02
+    21   -1.332267629550e-15   -5.697804903302e-03
+    22   -2.553512956638e-15   -3.535140098948e-02
+    23   -1.554312234475e-15   -2.501403177570e-02
+    24   -1.332267629550e-15    6.263847533891e-03
+    25    0.000000000000e+00    3.576309699453e-02
+    26    8.881784197001e-16   -9.065564960609e-03
+    27    1.776356839400e-15    6.662373702441e-02
+    28    0.000000000000e+00   -5.187571201865e-03
+    29    9.992007221626e-16    2.239776017028e-02
+    30   -1.665334536938e-15    3.015426737337e-04
+    31   -1.554312234475e-15    4.586200784640e-03
+    32   -9.992007221626e-16   -7.046031538545e-03
+    33    2.331468351713e-15   -3.143566374274e-02
+    34    3.108624468950e-15    2.054222663801e-02
+    35   -2.442490654175e-15   -2.320726643009e-02
+    36   -4.440892098501e-16   -7.177204820193e-03
+    37   -6.661338147751e-16    2.656259274135e-02
+    38   -1.887379141863e-15    2.358779102090e-02
+    39   -5.218048215738e-15   -3.499703599306e-02
+    40    4.440892098501e-15   -2.895523074169e-02
+    41   -1.554312234475e-15   -4.092805601322e-02
+    42   -6.772360450213e-15   -1.101010519536e-02
+    43    6.661338147751e-16   -4.586032106851e-03
+    44   -4.551914400963e-15    1.708403305085e-02
+    45   -2.220446049250e-16    2.151055763618e-02
+    46    2.664535259100e-15    4.214743322201e-02
+    47    2.664535259100e-15    5.576126974726e-02
+
+Flavor = 2
+     0    0.000000000000e+00   -2.420101109128e-02
+     1    5.551115123126e-15    1.912666254806e-02
+     2   -1.554312234475e-15   -1.387581352783e-02
+     3   -2.220446049250e-16    1.985795656865e-02
+     4   -3.885780586188e-15   -8.516118690532e-03
+     5   -1.221245327088e-15    3.134577786602e-02
+     6   -2.664535259100e-15    3.535080844820e-02
+     7    1.554312234475e-15    2.370553689140e-03
+     8   -3.330669073875e-16    2.856734852053e-03
+     9    3.330669073875e-15    4.291499190356e-04
+    10   -4.440892098501e-16   -2.675041748401e-02
+    11   -1.776356839400e-15   -6.593063360907e-02
+    12   -4.773959005888e-15   -9.262343210914e-04
+    13    1.887379141863e-15   -1.316692215825e-02
+    14   -8.881784197001e-16    1.149780945671e-02
+    15   -6.217248937901e-15   -5.599337247045e-02
+    16   -8.881784197001e-16   -7.608809734819e-02
+    17    2.886579864025e-15   -3.281912228291e-03
+    18    3.774758283726e-15    1.368422062734e-02
+    19   -8.881784197001e-16    6.145947729439e-03
+    20   -3.219646771413e-15    2.004104148148e-02
+    21   -1.332267629550e-15   -5.697804903302e-03
+    22   -2.553512956638e-15   -3.535140098948e-02
+    23   -1.554312234475e-15   -2.501403177570e-02
+    24   -1.332267629550e-15    6.263847533891e-03
+    25    0.000000000000e+00    3.576309699453e-02
+    26    8.881784197001e-16   -9.065564960609e-03
+    27    1.776356839400e-15    6.662373702441e-02
+    28    0.000000000000e+00   -5.187571201865e-03
+    29    9.992007221626e-16    2.239776017028e-02
+    30   -1.665334536938e-15    3.015426737337e-04
+    31   -1.554312234475e-15    4.586200784640e-03
+    32   -9.992007221626e-16   -7.046031538545e-03
+    33    2.331468351713e-15   -3.143566374274e-02
+    34    3.108624468950e-15    2.054222663801e-02
+    35   -2.442490654175e-15   -2.320726643009e-02
+    36   -4.440892098501e-16   -7.177204820193e-03
+    37   -6.661338147751e-16    2.656259274135e-02
+    38   -1.887379141863e-15    2.358779102090e-02
+    39   -5.218048215738e-15   -3.499703599306e-02
+    40    4.440892098501e-15   -2.895523074169e-02
+    41   -1.554312234475e-15   -4.092805601322e-02
+    42   -6.772360450213e-15   -1.101010519536e-02
+    43    6.661338147751e-16   -4.586032106851e-03
+    44   -4.551914400963e-15    1.708403305085e-02
+    45   -2.220446049250e-16    2.151055763618e-02
+    46    2.664535259100e-15    4.214743322201e-02
+    47    2.664535259100e-15    5.576126974726e-02
+
+Elapsed time: Correlator.Disc: total       780.45 sec, count    1, average       780.45 sec
+Test report:
+  Total number of tests =   1
+  Number of successes   =   0
+  Number of failures    =   0
+  Number of skipped     =   1
+  All tests are performed successfully.
+
+Elapsed time: Main: total       857.09 sec, count    1, average       857.09 sec
+Timer: timestamp: 2026/12/20 02:04:17 +0900
