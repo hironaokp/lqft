@@ -2,7 +2,6 @@
 %% TODO: 数値計算の概念，モンテカルロ計算，クローバー改良作用，QGP の完全流体描像
 %% TODO: HTL
 
-
 \usepackage[plain]{algorithm}
 \usepackage{algpseudocode}
 \usepackage[margin = 25mm]{geometry}
@@ -162,7 +161,7 @@ SU(3) ゲージ理論であることから $\psi_f$ はフレーバーごとの 
 本研究でもコンピューター上での格子 QCD シミュレーションによってクォーク数密度の空間相関を調べた．
 格子 QCD シミュレーションは第一原理的に QCD の計算を行えるので非常に重要である．
 
-\subsubsection{QGP の完全流体描像}
+\subsubsection{重イオン衝突実験と QGP の完全流体描像}
 本研究では QCD 物質の中でも特に，QGP に焦点を当てる．
 米国 Brookhaven 国立研究所の RHIC（relativistic heavy ion collider）にて行われた STAR 実験と相対論的流体力学に基づく強い楕円フローの計算の比較によって QGP はほとんど眼前流体のようにふるまうと考えられている．
 粘性を取り入れた流体力学の計算は大変複雑でその詳細を追うことはできなかったが，流体力学の計算でいかなる計算が行われ，それが実験のいかなる結果と比較されているのかを概説する．
@@ -223,8 +222,6 @@ SU(3) ゲージ理論であることから $\psi_f$ はフレーバーごとの 
 \begin{align}
   G(\vec{x}) &= \frac{1}{N} \int \dd^3x' \Big<\rho(\vec{x}+\vec{x}')\rho(\vec{x}')\Big>\\
   &= \frac{1}{N} \int \dd^3x' \ev{\int\frac{\dd^3p}{\qty(2\pi)^3} \int\frac{\dd^3p'}{\qty(2\pi)^3} \, \tilde{\rho}(\vec{p}) \tilde{\rho}(\vec{p}') e^{i\vec{p}\cdot\qty(\vec{x} + \vec{x}') + i\vec{p}' \cdot \vec{x}'}} \notag\\
-  &= \frac{1}{N}\ev{\int\frac{\dd^3p}{\qty(2\pi)^3} \, \tilde{\rho}(\vec{p}) \int\frac{\dd^3p'}{\qty(2\pi)^3} \, \tilde{\rho}(\vec{p}') e^{i\qty(\vec{p}+\vec{p}') \cdot \vec{x}'} e^{i\vec{p}\cdot\vec{x}} \int \dd^3r' \, e^{i\qty(\vec{p}+\vec{p}')\cdot \vec{x}'}} \notag\\
-  &= \frac{1}{N}\ev{\int\frac{\dd^3p}{\qty(2\pi)^3} \, \tilde{\rho}(\vec{p}) \int\frac{\dd^3p'}{\qty(2\pi)^3} \, \tilde{\rho}(\vec{p}') e^{i\qty(\vec{p}+\vec{p}') \cdot \vec{x}'} e^{i\vec{p}\cdot\vec{x}} \qty(2\pi)^3\delta(\vec{p}+\vec{p}')} \notag \\
   &= \int \frac{\dd^3p}{\qty(2\pi)^3} \, \frac{1}{N} \Big\langle{\tilde{\rho}(\vec{p}) \tilde{\rho}(-p) \Big\rangle  \, e^{i\vec{p}\cdot\vec{x}}}  
 \end{align}
 である．
@@ -329,7 +326,7 @@ c(r) = -\frac{(1+2\eta)^2}{(1-\eta)^4}
 実際，$\tilde{h}(k)$ でもより強いピークを見て取れる．
 
 以上によって，液体（ここではより高い充填率に対応する）はその密度相関関数 $g(r)$ に振動する振る舞いが見られることを具体的な模型で確認できた．
-固体液体論においては他にも様々な模型が提唱されているようであるが，この Percus–Yevick 近似はなかでも非常によく実験結果に一致する模型であるようである．
+古典液体論においては他にも様々な模型が提唱されているようであるが，この Percus–Yevick 近似はなかでも非常によく実験結果に一致する模型であるようである．
 \newpage
 \begin{figure}[H]
   \centering
@@ -481,7 +478,7 @@ ppここで，$\Tr$ の巡回性を用いている．
     \Big] \notag\\
   &\sim \Tr \Big[e^{iga\qty{A_\mu(a(n_\mathrm{c} - \hat{\nu}/2)) + A_\nu(a(n_\mathrm{c} + \hat{\mu}/2)) + iga\qty[A_\mu(an_\mathrm{c}), A_\nu(an_\mathrm{c})]/2 + \cdots}} \notag\\
     &\quad\quad\quad\quad\quad\quad\quad \times e^{-iga\qty{A_\mu(a(n_\mathrm{c} + \hat{\nu}/2)) + A_\nu(a(n_\mathrm{c} - \hat{\mu}/2)) - iga\qty[A_\mu(an_\mathrm{c}), A_\nu(an_\mathrm{c})]/2 + \cdots}}\Big] \notag\\
-  &= \Tr \Big[e^{iga\qty{A_\nu(a(n_\mathrm{c} + \hat{\mu}/2)) - A_\nu(a(n_\mathrm{c} - \hat{\mu}/2)) - A_\mu(a(n_\mathrm{c} + \hat{\nu}/2)) + A_\mu(a(n_\mathrm{c} - \hat{\nu}/2)) + iga\qty[A_\mu(an_\mathrm{c}), A_\nu(an_\mathrm{c})] + \cdots}}\Big].
+  &= \Tr \Big[e^{iga\qty{A_\nu(a(n_\mathrm{c} + \hat{\mu}/2)) - A_\nu(a(n_\mathrm{c} - \hat{\mu}/2)) - A_\mu(a(n_\mathrm{c} + \hat{\nu}/2)) + A_\mu(a(n_\mathrm{c} - \hat{\nu}/2)) + iga\qty[A_\mu(an_\mathrm{c}), A_\nu(an_\mathrm{c})] + \cdots}}\Big]. \label{eq:trace-plaquette}
 \end{align}
 である．
 Baker–Campbell–Hausdorff 公式を用いている．
@@ -493,7 +490,7 @@ Baker–Campbell–Hausdorff 公式を用いている．
 \begin{align}
   F_{\mu\nu}(n_\mathrm{c})
   &= \frac{A_\mu(a(n_\mathrm{c} + \hat{\nu}/2)) - A_\mu(a(n_\mathrm{c} - \hat{\nu}/2))}{a} \notag\\
-  &\quad\quad\quad\quad\quad\quad-\frac{A_\nu(a(n_\mathrm{c} + \hat{\mu}/2)) - A_\nu(a(n_\mathrm{c} - \hat{\mu}/2))}{a} + ig \qty[A_\mu(n_\mathrm{c}), A_\nu(n_\mathrm{c})]\notag\\
+  &\quad\quad\quad\quad\quad\quad-\frac{A_\nu(a(n_\mathrm{c} + \hat{\mu}/2)) - A_\nu(a(n_\mathrm{c} - \hat{\mu}/2))}{a} + ig \qty[A_\mu(n_\mathrm{c}), A_\nu(n_\mathrm{c})]\notag \label{eq:f-lattice}\\
 \end{align}
 である．
 よって，
@@ -501,7 +498,7 @@ Baker–Campbell–Hausdorff 公式を用いている．
   \Tr W_{\mu\nu, n}^{1\times 1}
   &= \Tr \Big[ e^{iga^2 F_{\mu\nu}(n_\mathrm{c}) + \cdots} \Big]
   \sim \Tr \Big[ I + iga^2 F_{\mu\nu}(n_\mathrm{c}) + \cdots - \frac{g^2a^4}{2} \big\{F_{\mu\nu}(n_\mathrm{c})\big\}^2 + \cdots\Big] \notag\\
-  &= \Tr I - \frac{g^2a^4}{2} \Tr \big\{F_{\mu\nu}(n_\mathrm{c})\big\}^2
+  &= \Tr I - \frac{g^2a^4}{2} \Tr \big\{F_{\mu\nu}(n_\mathrm{c})\big\}^2 \label{eq:plaquette-and-f}
 \end{align}
 と書ける．
 ここで，SU(3) の Lie 代数に値を取るものの $\Tr$ が $0$ になる事実を用いて，また，$a^5$ 以上に比例する項を無視すれば
@@ -523,7 +520,7 @@ Baker–Campbell–Hausdorff 公式を用いている．
 
 基本的にはここまででみたプラケット作用
 \begin{align}
-  S_\mathrm{g} = -\sum_{n, \mu \ne \nu} \beta \Tr W_{\mu\nu, n}^{1\times 1}
+  S_\mathrm{g} = \sum_{n, \mu \ne \nu} \beta \Tr W_{\mu\nu, n}^{1\times 1}
 \end{align}
 が格子 QCD におけるゲージ場の作用となる．
 しかし，実際に行われる計算においては有限の大きさの格子を用いるためプラケットだけでゲージ場の作用を構成したことによる効果が生じる．
@@ -636,7 +633,7 @@ Baker–Campbell–Hausdorff 公式を用いている．
 \begin{align}
   \sum_{n} D_{m,n} S_{n,k} &= \sum_{\mu}\gamma_\mu \frac{S_{m-\hat\mu, k} - S_{m+\hat\mu, k}}{2} + MS_{m,k}
 \end{align}
-pであるが，これに $S_{m-\hat\mu,k}$ や$S_{m+\hat\mu,k}$ にすでに示した Feynman 伝播関数の具体形を代入すると
+であるが，これに $S_{m-\hat\mu,k}$ や$S_{m+\hat\mu,k}$ にすでに示した Feynman 伝播関数の具体形を代入すると
 \begin{align}
   \sum_n D_{m,n}S_{n,k} &= \int_{-\pi}^{\pi} \frac{\dd^4p}{\qty(2\pi)^4} \, e^{ip \cdot (k-m)} \widetilde{D}(p) \qty{\widetilde{D}(p)}^{-1} \notag\\
   &= \frac{\sin (k-m) \pi}{(k-m) \pi} = 0 \quad \mathrm{for} \quad m = k, \quad \mathrm{otherwise} \quad 1
@@ -736,12 +733,57 @@ Feynman 伝播関数をみると Wilson 項の寄与は質量 $M$ に対して $
 つまり，ダブラーは格子化によって導入されるカットオフスケールと同程度の質量を持つようになり，低エネルギーで励起できなくなる．
 このようにして，Wilson 項を導入することによってダブラーに大きな質量を与えることでダブラーが低エネルギーの物理に寄与できないようにするのが Wilson フェルミオンによるダブリング問題の解決であり，これをダブラーの分離と呼ぶ．
 
-\bigskip
-\noindent
-\textbf{}
-\quad
+\subsubsection{クローバー作用}
+本研究で用いた格子作用は Wilson フェルミオン作用に次のクローバー項を追加したものである。
+\begin{align}
+  S_\mathrm{C} = -\frac{{ac_\mathrm{SW}}}{4} \int \dd^4x \, \overline{\psi}(x) \sigma_{\mu\nu} F_{\mu\nu}(x) \psi(x).
+\end{align}
+ただし、ここでも $a$ は格子間隔として導入するカットオフ、$c_\mathrm{SW}$ は新たに導入したパラメーターであって、クローバー係数と呼ぶ。
+また、$\sigma_{\mu\nu} = (i/2)\qty[\gamma_\mu, \gamma_\nu]$ である。
+この項は、格子化による効果の補正のために導入される。
+これもまた、$a$ に比例する項であって連続極限では無に帰すのでこのような項をついかすることが許容される。
+このような補正項は系統的に決定する方法が知られているが、その詳細な説明に関しては原論文\cite{Sheikholeslami1985}を参照されたい。
 
-%% \subsubsection{クローバー改良作用}
+この作用を格子化するため、まずは $F_{\mu\nu}(x)$ がいかにして格子化されるかを思い出す。
+いま、式 \eqref{eq:plaquette-and-f} の $\Tr$ を取り除いた関係式を思い出す。
+\begin{align}
+  W_{\mu\nu, n}^{1\times 1} = e^{iga^2 F_{\mu\nu}(n_\mathrm{c}) + \cdots} \sim I + ig a^2 F_{\mu\nu}(n_\mathrm{c}) + \cdots.
+\end{align}
+また
+\begin{align}
+  \qty(W_{\mu\nu, n}^{1\times 1})^\dagger \sim I - ig a^2 F_{\mu\nu}(n_\mathrm{c}) + \cdots
+\end{align}
+でもある。
+この 2 式を併せて $F_{\mu\nu}(n_\mathrm{c})$ はプラケット $W_{\mu\nu, n}^{1\times 1}$ を用いて次のように書ける。
+\begin{align}
+  F_{\mu\nu}(n_\mathrm{c}) = \frac{1}{2} \cdot \frac{W_{\mu\nu, n}^{1 \times 1} - \qty(W_{\mu\nu, n}^{1\times 1})^\dagger}{ig a^2}.
+\end{align}
+このとき、$F_{\mu\nu}$ の反対称性、および、$F_{-\mu, \nu} = F_{\mu, -\nu} = -F_{\mu\nu}, \, F_{-\mu,-\nu} = F_{\mu\nu}$ を鑑みると、これに加えてほかに 3 つの等価な表現が得られる。
+\begin{align}
+  F_{\mu\nu}(n_\mathrm{c}^{++}) &= \frac{1}{2} \cdot \frac{W_{\mu\nu, n}^{1 \times 1} - \qty(W_{\mu\nu, n}^{1\times 1})^\dagger}{ig a^2} \\
+  -F_{\mu\nu}(n_\mathrm{c}^{-+})&= \frac{1}{2} \cdot \frac{W_{-\mu,\nu, n}^{1 \times 1} - \qty(W_{-\mu,\nu, n}^{1\times 1})^\dagger}{ig a^2} \\
+  -F_{\mu\nu}(n_\mathrm{c}^{+-})&= \frac{1}{2} \cdot \frac{W_{\mu,-\nu, n}^{1 \times 1} - \qty(W_{\mu,-\nu, n}^{1\times 1})^\dagger}{ig a^2} \\
+  F_{\mu\nu}(n_\mathrm{c}^{--})&= \frac{1}{2} \cdot \frac{W_{-\mu,-\nu, n}^{1 \times 1} - \qty(W_{-\mu,-\nu, n}^{1\times 1})^\dagger}{ig a^2}.
+\end{align}
+というわけであるから、\footnote{$+,-$ の上付き文字でどのプラケットの中心かを表現している。}これらの 4 つの等価な表現の平均をとったものを $n$ \footnote{$n_\mathrm{c}$ ではなく。}における $F_{\mu\nu}$ の格子上の表現として書き下してみる。
+\begin{align}
+  F_{\mu\nu}(n) = \frac{1}{8i} \Big\{f_{\mu\nu}(n) - f_{\mu\nu}^\dagger(n)\Big\}; \quad f_{\mu\nu}(n) = \frac{W_{\mu\nu, n}^{1 \times 1} - W_{-\mu,\nu, n}^{1 \times 1} - W_{\mu,-\nu, n}^{1 \times 1} + W_{-\mu,-\nu, n}^{1 \times 1}}{ga^2}.
+\end{align}
+これを出発点にして、クローバー項の格子上の表現を得ることができる。
+\begin{align}
+  S_\mathrm{C} = -\frac{ac_\mathrm{SW}}{4} \sum_{n} a^4 \overline{\psi_n} \sum_{\mu, \nu} \sigma_{\mu\nu} F_{\mu\nu}(n) \psi_n
+\end{align}
+例によって、無次元化された場で表すことにすると
+\begin{align}
+  S_\mathrm{C} = -\frac{c_\mathrm{SW}}{2} \sum_{n} \sum_{\mu <\nu} \overline{\psi_n} \sigma_{\mu\nu} F_{\mu\nu}(n) \psi_n
+\end{align}
+である。
+クローバー項が追加された Wilson フェルミオン作用を 2 次形式で書き直しておくと
+\begin{align}
+  S_\mathrm{f} &= \sum_{m,n} \overline{\psi_m} D_{m,n} \psi_n; \notag\\
+  D_{m,n} &= \sum_{\mu}\frac{\qty(r - \gamma_\mu)U_{\mu, n} \delta_{m, n+\hat{\mu}} - \qty(r + \gamma_\mu)U_{-\mu, n} \delta_{m, n-\hat{\mu}}}{2} + \qty(M + 4r)\delta_{m,n} - \frac{c_\mathrm{SW}}{2} \sum_{\mu < \nu} \sigma_{\mu\nu}F_{\mu\nu}(n) \delta_{m,n}.
+\end{align}
+となる。
 
 \subsection{経路積分と格子 QCD 数値計算}
 最後に，格子 QCD 数値計算において，なにをどのように計算しているのかについて概念的な説明をする．
@@ -991,6 +1033,7 @@ $s_1, s_2, s_3, s_4$ がスピノルの添え字、$c_1, c_2$ がカラーの添
   D_{m,n} = \delta_{m,n} + \kappa \sum_{\mu}\Big\{\qty(r - \gamma_\mu)U_{\mu, n} \delta_{m, n+\hat{\mu}} - \qty(r + \gamma_\mu)U_{-\mu, n} \delta_{m, n-\hat{\mu}}\Big\} - \delta_{m,n}c_{\mathrm{SW}}\kappa\sum_{\mu <\nu}\sigma_{\mu\nu}F_{\mu\nu}.
 \end{gather}
 ただし，ホッピングパラメーターと呼ばれる量 $\kappa = 1/(2M + 8r)$ を新たに定義したうえで，無次元化されていた場をさらに規格化した $\psi = \sqrt{2\kappa} \psi'$ で作用を書き直している．
+これによって、クローバー項の係数にも変更が加わることに注意する。
 格子 QCD シミュレーションにおいては，このような規格化がなされるのが一般的である．
 これらの作用が意味することに関しては格子 QCD の理論の説明で，すでに述べた通りである．
 また，すでに述べたように我々はフレーバー空間におけるアイソスピン対称性を課しているので，$D_{m,n}$ は u クォーク，d クォークの両方に対して同一である．
@@ -1383,6 +1426,11 @@ M.~H.~Thoma,
 ``Structure functions and pair correlations of the quark-gluon plasma,''
 Phys. Rev. D \textbf{72} (2005), 094030
 
+\bibitem{Sheikholeslami1985}
+B.~Sheikholeslami and R.~Wohlert,
+``Improved Continuum Limit Lattice Action for QCD with Wilson Fermions,''
+Nucl.\ Phys.\ B \textbf{259}, 572--596 (1985)
+
 \bibitem{Hansen2013}
 J. P. Hansen and I.~R. McDonald,
 ``Theory of Simple Liquids: with Applications to Soft Matter, 4th~ed.''
@@ -1397,7 +1445,7 @@ Springer, 2010.
 \bibitem{Ejiri2009}
 S.~Ejiri \textit{et al.} [WHOT-QCD],
 ``Equation of State and Heavy-Quark Free Energy at Finite Temperature and Density in Two Flavor Lattice QCD with Wilson Quark Action,''
-Phys. Rev. D \textbf{82}, 014508 (2010)
+Phys. Rev. D \textbf{82} (2010), 014508
 
 \bibitem{Aoki2005}
 青木慎也，「格子上の場の理論」（シュプリンガー現代理論物理学シリーズ 3），丸善出版，2005 年．
